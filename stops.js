@@ -8,8 +8,8 @@
  */
 
 window.QUEST_CONFIG = {
-  title: 'DEER VALLEY PIXEL QUEST',
-  subtitle: 'CHRISTMAS EDITION',
+  title: "DOMINO'S 2026 CHRISTMAS TREASURE HUNT",
+  subtitle: 'DEER VALLEY RESORT',
   skierSprite: 'assets/domino.png?v=19',
   treeSprite: 'assets/christmas_tree.png?v=15',
   cabinSprite: 'assets/home_cabin.png?v=15',
