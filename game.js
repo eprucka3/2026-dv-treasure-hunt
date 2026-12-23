@@ -17,6 +17,7 @@
       hasStarted: false,
       startedAt: null,
       finishedAt: null,
+      currentNextId: 1,
       defeatedIds: [],
       goldPoles: false,
       muted: false,
@@ -686,20 +687,25 @@
   // ---------------------------------------------------------------------------
   // Screen 2: Next Monster Clue Hub
   // ---------------------------------------------------------------------------
-  function renderNextMonsterScreen(explicitStop = null) {
+  function renderNextMonsterScreen(explicitNextId = null) {
     clearFx();
 
-    const nextStop = explicitStop || getNextUndefeatedStop();
+    const targetId =
+      typeof explicitNextId === 'number'
+        ? explicitNextId
+        : (state.currentNextId || 1);
+    const nextStop = STOPS.find((s) => s.id === targetId) || null;
+
     if (!nextStop) {
-      // All 10 mountain bosses defeated -> point them Home!
+      // Past Stop 10 -> always point them Home!
       els.nextStepLabel.textContent = 'FINAL STOP — HOME!';
-      els.nextBannerSub.textContent = 'ALL 10 MONSTERS DEFEATED!!';
+      els.nextBannerSub.textContent = 'HEAD HOME FOR YOUR REWARD!';
       els.nextMonsterTag.textContent = '🏠 HEAD HOME FOR YOUR REWARD!';
       els.nextMonsterImg.src = CONFIG.cabinSprite;
       els.nextMonsterImg.alt = 'Cozy snowy pixel home';
       els.nextMonsterName.textContent = 'HOME SWEET HOME';
       els.nextMonsterClue.textContent =
-        'All 10 mountain monsters are defeated! Head home and scan the final QR code, then ask the Quest Masters to find your reward!';
+        'All mountain monsters cleared! Head home and scan the final QR code for your reward!';
       showScreen(els.screenNext);
       updateHud();
       return;
@@ -1028,6 +1034,7 @@
       state.defeatedIds.push(stop.id);
       state.defeatedIds.sort((a, b) => a - b);
     }
+    state.currentNextId = stop.id + 1;
     if (stop.isFoodStop) {
       state.goldPoles = true;
     }
@@ -1249,11 +1256,12 @@
     if (!state.hasStarted) {
       state.hasStarted = true;
       state.startedAt = Date.now();
-      saveState();
     }
+    state.currentNextId = 1;
+    saveState();
     history.replaceState(null, '', window.location.pathname);
     // The Christmas tree clue always opens Stop #1 (Top of Red Cloud)!
-    renderNextMonsterScreen(STOPS[0]);
+    renderNextMonsterScreen(1);
   });
 
   els.btnEnterCodeTitle.addEventListener('click', openCodeModal);
@@ -1306,14 +1314,11 @@
 
   els.btnDiscoverNext.addEventListener('click', () => {
     SFX.coin();
-    const justFinishedId = battle ? battle.stop.id : 0;
-    const sequentialNext = STOPS.find((s) => s.id === justFinishedId + 1) || null;
+    const nextId = battle ? battle.stop.id + 1 : (state.currentNextId || 1);
+    state.currentNextId = nextId;
+    saveState();
     history.replaceState(null, '', window.location.pathname);
-    if (sequentialNext) {
-      renderNextMonsterScreen(sequentialNext);
-    } else {
-      renderNextMonsterScreen(null);
-    }
+    renderNextMonsterScreen(nextId);
   });
 
   els.btnRetryBattle.addEventListener('click', () => {
@@ -1364,7 +1369,7 @@
 
   // Register offline Service Worker (gracefully skipped on file://)
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
 
   updateHud();

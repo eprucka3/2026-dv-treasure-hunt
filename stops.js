@@ -29,7 +29,7 @@ window.QUEST_CONFIG = {
     subheadline: '2026 CHRISTMAS SKI QUEST WRAPPED',
     treasureTitle: '🎁 FINAL REWARD!',
     treasureMessage:
-      'Congratulations! All 10 mountain monsters are defeated — ask the Quest Masters to find your reward!',
+      'Congratulations! All 10 mountain monsters are defeated. Merry Christmas!',
   },
 };
 
@@ -443,7 +443,7 @@ window.QUEST_STOPS = [
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
-      'CHING!! ALL 10 MOUNTAIN MONSTERS DEFEATED!! Coins rain down like Mario bonus stars — time to head HOME!',
+      'CHING!! ALL 10 MOUNTAIN MONSTERS DEFEATED!! Time to head HOME for your reward!',
     attacks: [
       {
         name: 'Bling Blindness',

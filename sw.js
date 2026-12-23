@@ -1,11 +1,11 @@
-const CACHE_NAME = 'dv-pixel-quest-v19';
+const CACHE_NAME = 'dv-pixel-quest-v20';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=19',
-  './stops.js?v=19',
-  './sfx.js?v=19',
-  './game.js?v=19',
+  './style.css?v=20',
+  './stops.js?v=20',
+  './sfx.js?v=20',
+  './game.js?v=20',
   './assets/bg_deer_valley.jpg',
   './assets/arena_mountain.png',
   './assets/domino.png?v=19',
@@ -26,7 +26,18 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          CORE_ASSETS.map((url) =>
+            fetch(url, { cache: 'no-cache' })
+              .then((res) => (res.ok ? cache.put(url, res) : null))
+              .catch(() => null)
+          )
+        )
+      )
+      .catch(() => {})
   );
   self.skipWaiting();
 });
@@ -40,11 +51,11 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first so updates show immediately when online, with offline cache fallback on the mountain!
+// Always revalidate with server when online (cache: 'no-cache'), falling back to offline cache on the mountain!
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
@@ -52,6 +63,8 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request).then((hit) => hit || caches.match(event.request, { ignoreSearch: true }))
+      )
   );
 });
