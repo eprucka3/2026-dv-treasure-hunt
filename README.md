@@ -40,7 +40,7 @@ Passcodes may be used to skip to a location without scanning the QR code.
 | **8** | [Top of Green Monster](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=green-monster-5j4) | `SLIME8` | `#stop=green-monster-5j4` |
 | **9** | [Top of Rattler](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=snow-rattler-1w6) | `SNAKE9` | `#stop=snow-rattler-1w6` |
 | **10** | [Top of Reward](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=golden-reward-0z8) | `CHEST10` | `#stop=golden-reward-0z8` |
-| **11** | [Home (Finale)](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=home-sweet-home-xmas) | `HOME11` | `#stop=home-sweet-home-xmas` |
+| **11** | [Home](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=home-sweet-home-xmas) | `HOME11` | `#stop=home-sweet-home-xmas` |
 
 ---
 
