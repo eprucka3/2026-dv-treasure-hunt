@@ -11,7 +11,6 @@ window.QUEST_CONFIG = {
   title: "DOMINO'S 2026 CHRISTMAS TREASURE HUNT",
   subtitle: 'DEER VALLEY RESORT',
   skierSprite: 'assets/domino.png?v=19',
-  treeSprite: 'assets/christmas_tree.png?v=15',
   cabinSprite: 'assets/home_cabin.png?v=15',
   startStop: {
     slug: 'christmas-tree',
@@ -48,7 +47,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — STORM FOE',
     teaserClue:
       'A grumpy crimson thunderhead is floating above Silver Lake! Ride up to its snowy peak to face it.',
-    revealLocation: 'Ski to the TOP OF RED CLOUD!',
     introLine: 'A grumpy CRIMSON CUMULUS floats out of the blizzard! "NO BLUEBIRD SKIES FOR YOU!"',
     victoryLine: 'The red storm breaks into golden sunshine! A mysterious scaly trail leads onward...',
     attacks: [
@@ -83,7 +81,7 @@ window.QUEST_STOPS = [
     backupCode: 'TAIL2',
     locationName: "Dragon's Tail",
     shortLocation: "Dragon's Tail",
-    bossName: 'TAIL-WHIP DRAKE',
+    bossName: 'RUBY',
     bossTitle: 'Mostly-Tail Dragon',
     sprite: 'assets/boss_dragons_tail.png?v=15',
     maxHp: 80,
@@ -91,9 +89,8 @@ window.QUEST_STOPS = [
     teaserName: '??? — SCALY WHIPPER',
     teaserClue:
       'Watch your skis! A cheeky dragon is parked sideways, swinging its giant spiked backside across the run...',
-    revealLocation: "Ski to DRAGON'S TAIL!",
-    introLine: 'TAIL-WHIP DRAKE turns sideways with a grin! "Who needs fire breath when you have THIS tail?!"',
-    victoryLine: 'Tail-Whip Drake curls up dizzy in the powder! Wait... starry pawprints appear in the snow!',
+    introLine: 'RUBY turns sideways with a grin! "Who needs fire breath when you have THIS tail?!"',
+    victoryLine: 'Ruby curls up dizzy in the powder! Wait... starry pawprints appear in the snow!',
     attacks: [
       {
         name: 'Spiky Tail Slap',
@@ -134,7 +131,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — FAMILIAR FELINE',
     teaserClue:
       'Hold everything... those tabby stripes, that royal stare, those twinkling stars?! A VERY familiar cat rules Empire Peak!',
-    revealLocation: 'Head up Empire Express to the TOP OF ORION!',
     introLine: 'ORION descends from the constellations! He stares directly into your soul. *MEOW.*',
     victoryLine: 'Orion accepts chin scritches and purrs at 9,570 feet! He knocks the next clue off a rock!',
     attacks: [
@@ -177,7 +173,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — POWDERED WIG FOE',
     teaserClue:
       'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel!',
-    revealLocation: 'Ski to the TOP OF JUDGE!',
     introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You are charged with EXCESSIVE FUN!"',
     victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod.',
     attacks: [
@@ -220,7 +215,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — STARRY SPELLCASTER',
     teaserClue:
       'A bearded sorcerer on Bald Mountain is brewing blizzards with a starry blue hat and a glowing crystal staff!',
-    revealLocation: 'Ski to the TOP OF WIZARD!',
     introLine: 'FROSTBEARD strokes his snowy beard! "ALAKAZAM! None shall ski past my enchanted powder!"',
     victoryLine: 'POOF! Frostbeard vanishes in a puff of sparkles, leaving a shimmering vision of a lake...',
     attacks: [
@@ -263,7 +257,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — AQUATIC SWORD FOE',
     teaserClue:
       'A mystical figure rises from an icy blue pool holding up a gleaming broadsword! Head toward the East Village side!',
-    revealLocation: 'Ski to the TOP OF LADY OF THE LAKE!',
     introLine: 'THE LADY OF THE LAKE rises from shimmering blue ice! "Only a true Ski Knight may pass Excalibur!"',
     victoryLine: 'She salutes with her gleaming sword and points down the valley toward delicious smells...',
     attacks: [
@@ -307,7 +300,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — DELICIOUS LODGE BOSS',
     teaserClue:
       'GRUMBLE... A legendary monster of steaming turkey chili and hot cocoa awaits by a cozy fire at the newest base lodge!',
-    revealLocation: 'Head to the TOP OF THE EAST VILLAGE FIREPLACE!',
     introLine: 'THE TURKEY CHILI BOSS bubbles toward you smelling AMAZING! Defeat it by EATING IT!',
     victoryLine:
       'BURP!! FULL ENERGY RESTORED! Grab real Deer Valley turkey chili and hot cocoa at East Village Lodge!',
@@ -351,7 +343,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — GIANT EMERALD BEAST',
     teaserClue:
       'Refueled and ready! Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
-    revealLocation: 'Ski to the TOP OF GREEN MONSTER!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
     victoryLine: 'The Green Monster giggles, gives you a giant fuzzy high-five, and points toward a rattling sound...',
     attacks: [
@@ -394,7 +385,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — SHAKING SERPENT',
     teaserClue:
       '*Tssss-chk-chk-chk!* A coiled serpent wearing tiny ski goggles is shaking its segmented tail in the snow!',
-    revealLocation: 'Ski to the TOP OF RATTLER!',
     introLine: '*CHK-CHK-CHK!* SNOW RATTLER adjusts its tiny ski goggles and hisses with style!',
     victoryLine: 'Snow Rattler ties itself into a festive Christmas bow! Something golden glints on Bald Mountain...',
     attacks: [
@@ -439,7 +429,6 @@ window.QUEST_STOPS = [
     teaserName: '??? — GOLDEN TREASURE CHEST',
     teaserClue:
       'Almost there! A gleaming, completely innocent-looking golden treasure chest waits on Bald Mountain...',
-    revealLocation: 'Ski to the TOP OF REWARD!',
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
