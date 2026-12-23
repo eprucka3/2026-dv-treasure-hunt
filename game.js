@@ -711,7 +711,7 @@
     }
 
     els.nextStepLabel.textContent = `NEXT MONSTER: #${nextStop.id} OF ${STOPS.length}`;
-    els.nextBannerSub.textContent = 'GUESS THIS RUN & SCAN ITS QR CODE!';
+    els.nextBannerSub.textContent = 'FIND ITS LAIR & SCAN THE QR CODE!';
     els.nextMonsterTag.textContent =
       nextStop.id === 1 ? '🎄 FIRST CLUE FROM THE TREE!' : '★ NEW MONSTER SPOTTED!';
     els.nextMonsterImg.src = nextStop.teaserSprite || nextStop.sprite;
