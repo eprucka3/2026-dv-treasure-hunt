@@ -8,7 +8,7 @@
  */
 
 window.QUEST_CONFIG = {
-  title: "DOMINO'S 2026 CHRISTMAS TREASURE HUNT",
+  title: "DOMINO'S CHRISTMAS ADVENTURE",
   subtitle: 'DEER VALLEY RESORT',
   skierSprite: 'assets/domino.png?v=19',
   cabinSprite: 'assets/home_cabin.png?v=15',
