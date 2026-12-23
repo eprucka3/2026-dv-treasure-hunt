@@ -42,7 +42,7 @@ window.QUEST_STOPS = [
     bossName: 'CRIMSON CUMULUS',
     bossTitle: 'Grumpy Storm Cloud',
     sprite: 'assets/boss_red_cloud.png?v=15',
-    maxHp: 70,
+    maxHp: 105,
     theme: 'storm-red',
     teaserName: '??? — STORM FOE',
     teaserClue:
@@ -52,21 +52,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Ruby Snow-Squall',
-        damage: 11,
+        damage: 18,
         vfx: 'red_snow',
         telegraph: false,
         text: 'Crimson Cumulus blasts a gust of ruby pixel snowflakes!',
       },
       {
         name: 'Grumpy Thunder-Puff',
-        damage: 13,
+        damage: 20,
         vfx: 'red_lightning',
         telegraph: false,
         text: 'BOOM! A crackly thunder-puff makes Domino’s fluffy ears bounce!',
       },
       {
         name: 'CRIMSON LIGHTNING ZAP',
-        damage: 24,
+        damage: 46,
         vfx: 'mega_lightning',
         telegraph: true,
         warningText: '⚡ Crimson Cumulus turns dark red! LIGHTNING STRIKE INCOMING — TAP JUMP!',
@@ -84,7 +84,7 @@ window.QUEST_STOPS = [
     bossName: 'RUBY',
     bossTitle: 'Mostly-Tail Dragon',
     sprite: 'assets/boss_dragons_tail.png?v=15',
-    maxHp: 80,
+    maxHp: 115,
     theme: 'alpine-dragon',
     teaserName: '??? — SCALY WHIPPER',
     teaserClue:
@@ -94,21 +94,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Spiky Tail Slap',
-        damage: 14,
+        damage: 22,
         vfx: 'tail_whip',
         telegraph: false,
         text: 'WHACK! The dragon swings its massive spiked tail across the trail!',
       },
       {
         name: 'Tiny Fire Sneeze',
-        damage: 5,
+        damage: 8,
         vfx: 'tiny_spark',
         telegraph: false,
         text: 'Achoo! A tiny 2-pixel spark fizzles out. "Oops... wrong end!"',
       },
       {
         name: 'MEGA DRAGON TAIL WHIP',
-        damage: 26,
+        damage: 54,
         vfx: 'mega_tail_whip',
         telegraph: true,
         warningText: '🐉 The dragon winds up its GIANT TAIL! Sweep incoming — TAP JUMP!',
@@ -126,7 +126,7 @@ window.QUEST_STOPS = [
     bossName: 'ORION, COSMIC CAT',
     bossTitle: 'Supreme Tabby Legend',
     sprite: 'assets/boss_orion.png?v=15',
-    maxHp: 90,
+    maxHp: 125,
     theme: 'starry-orion',
     teaserName: '??? — FAMILIAR FELINE',
     teaserClue:
@@ -136,21 +136,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Surprise Ankle Bite',
-        damage: 13,
+        damage: 22,
         vfx: 'ankle_bite',
         telegraph: false,
         text: 'CHOMP!! Orion sneaks under Domino’s skis and bites his ankle!',
       },
       {
         name: 'Belly Rub Trap',
-        damage: 14,
+        damage: 24,
         vfx: 'cat_paws',
         telegraph: false,
         text: 'Orion rolls onto his fluffy tummy... IT WAS A TRAP! Speedy paw-swat!',
       },
       {
         name: '3AM COSMIC ZOOMIES',
-        damage: 26,
+        damage: 56,
         vfx: 'orion_zoomies',
         telegraph: true,
         warningText: '⭐ Orion’s pupils go HUGE! 3AM COSMIC ZOOMIES incoming — TAP JUMP!',
@@ -168,7 +168,7 @@ window.QUEST_STOPS = [
     bossName: 'SUPREME SKI JUDGE',
     bossTitle: 'Magistrate of the Slopes',
     sprite: 'assets/boss_judge.png?v=15',
-    maxHp: 85,
+    maxHp: 125,
     theme: 'court-blue',
     teaserName: '??? — POWDERED WIG FOE',
     teaserClue:
@@ -178,21 +178,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Flying Subpoena Scrolls',
-        damage: 13,
+        damage: 22,
         vfx: 'scroll_toss',
         telegraph: false,
         text: 'The Judge flings crisp legal scrolls! "OVERRULED!"',
       },
       {
         name: 'Contempt of Powder',
-        damage: 15,
+        damage: 24,
         vfx: 'gavel_slam',
         telegraph: false,
         text: 'BONK! A warning gavel tap shakes snow off Domino’s fluffy ears!',
       },
       {
         name: 'MAXIMUM GAVEL SLAM',
-        damage: 27,
+        damage: 56,
         vfx: 'mega_gavel',
         telegraph: true,
         warningText: '⚖️ "ORDER IN THE COURT!!" Giant wooden gavel rising — TAP JUMP!',
@@ -210,7 +210,7 @@ window.QUEST_STOPS = [
     bossName: 'FROSTBEARD THE WIZARD',
     bossTitle: '8-Bit Snow Sorcerer',
     sprite: 'assets/boss_wizard.png?v=15',
-    maxHp: 90,
+    maxHp: 130,
     theme: 'aurora-wizard',
     teaserName: '??? — STARRY SPELLCASTER',
     teaserClue:
@@ -220,21 +220,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Icicle Fireball',
-        damage: 14,
+        damage: 23,
         vfx: 'magic_orbs',
         telegraph: false,
         text: 'Frostbeard hurls crackling cyan ice-orbs from his ski-pole staff!',
       },
       {
         name: 'Spaghetti Skis Hex',
-        damage: 13,
+        damage: 24,
         vfx: 'magic_wave',
         telegraph: false,
         text: 'WIGGLE! Your skis briefly turn into slippery noodles!',
       },
       {
         name: 'BLIZZARD ABRACADABRA',
-        damage: 28,
+        damage: 58,
         vfx: 'mega_magic',
         telegraph: true,
         warningText: '🪄 Frostbeard’s staff glows blinding cyan! MEGA SPELL incoming — TAP JUMP!',
@@ -252,7 +252,7 @@ window.QUEST_STOPS = [
     bossName: 'LADY OF THE LAKE',
     bossTitle: 'Keeper of Icy Excalibur',
     sprite: 'assets/boss_lady_lake.png?v=15',
-    maxHp: 95,
+    maxHp: 135,
     theme: 'icy-lake',
     teaserName: '??? — AQUATIC SWORD FOE',
     teaserClue:
@@ -262,21 +262,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Icy Splash Wave',
-        damage: 14,
+        damage: 24,
         vfx: 'water_wave',
         telegraph: false,
         text: 'SPLASH!! A frosty blue wave crashes out of the enchanted pond!',
       },
       {
         name: 'Royal Knighting Bonk',
-        damage: 15,
+        damage: 25,
         vfx: 'sword_slash',
         telegraph: false,
         text: 'CLANG! She taps Domino’s nose gently with the flat of Excalibur!',
       },
       {
         name: 'EXCALIBUR SWORD BEAM',
-        damage: 28,
+        damage: 60,
         vfx: 'mega_sword',
         telegraph: true,
         warningText: '⚔️ Excalibur shines bright gold! SWORD BEAM SLASH incoming — TAP JUMP!',
@@ -294,7 +294,7 @@ window.QUEST_STOPS = [
     bossName: 'TURKEY CHILI BOSS',
     bossTitle: 'Legendary Lodge Lunch Boss',
     sprite: 'assets/boss_east_village.png?v=15',
-    maxHp: 75,
+    maxHp: 110,
     theme: 'cozy-lodge',
     isFoodStop: true,
     teaserName: '??? — DELICIOUS LODGE BOSS',
@@ -306,21 +306,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Turkey Chili Splash',
-        damage: 11,
+        damage: 18,
         vfx: 'fries_rain',
         telegraph: false,
         text: 'Hearty Deer Valley turkey chili & cheddar sprinkles rain down from the rafters!',
       },
       {
         name: 'Marshmallow Cocoa Splash',
-        damage: 12,
+        damage: 20,
         vfx: 'cocoa_splash',
         telegraph: false,
         text: 'SPLOSH! Warm chocolatey hot cocoa & giant marshmallows bounce everywhere!',
       },
       {
         name: 'STEAMING CHILI WAVE',
-        damage: 20,
+        damage: 46,
         vfx: 'mega_food',
         telegraph: true,
         warningText: '🍲 A rolling wave of bubbling turkey chili is surging low — TAP JUMP!',
@@ -338,7 +338,7 @@ window.QUEST_STOPS = [
     bossName: 'THE GREEN MONSTER',
     bossTitle: 'Emerald Mountain Kaiju',
     sprite: 'assets/boss_green_monster.png?v=15',
-    maxHp: 100,
+    maxHp: 145,
     theme: 'emerald-forest',
     teaserName: '??? — GIANT EMERALD BEAST',
     teaserClue:
@@ -348,21 +348,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Slime Snowball Lob',
-        damage: 15,
+        damage: 22,
         vfx: 'green_slime',
         telegraph: false,
         text: 'SPLAT! A neon-green snow-slime ball splatters across Domino’s white fur!',
       },
       {
         name: 'Emerald Roar',
-        damage: 16,
+        damage: 23,
         vfx: 'green_roar',
         telegraph: false,
         text: 'GRAAAAWR!! Sonic roar rings bounce right down the ski trail!',
       },
       {
         name: 'MEGA EMERALD STOMP',
-        damage: 29,
+        damage: 62,
         vfx: 'mega_stomp',
         telegraph: true,
         warningText: '🦖 The Green Monster leaps sky-high! MEGA STOMP incoming — TAP JUMP!',
@@ -380,7 +380,7 @@ window.QUEST_STOPS = [
     bossName: 'SNOW RATTLER',
     bossTitle: 'Goggled Alpine Viper',
     sprite: 'assets/boss_rattler.png?v=15',
-    maxHp: 100,
+    maxHp: 150,
     theme: 'desert-gold',
     teaserName: '??? — SHAKING SERPENT',
     teaserClue:
@@ -390,21 +390,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Hypnotic Rattle-Shake',
-        damage: 15,
+        damage: 22,
         vfx: 'rattle_waves',
         telegraph: false,
         text: '*CHK-CHK-CHK!* Rapid rattle shockwaves make Domino’s tail puff up!',
       },
       {
         name: 'Sidewinder Slither',
-        damage: 16,
+        damage: 24,
         vfx: 'fang_strike',
         telegraph: false,
         text: 'ZIG-ZAG! The snake slithers faster than a fresh groomer!',
       },
       {
         name: 'COILED FANG LUNGE',
-        damage: 30,
+        damage: 64,
         vfx: 'mega_fang',
         telegraph: true,
         warningText: '🐍 *CHK-CHK-CHK-CHK!* Snow Rattler coils tight! FANG LUNGE — TAP JUMP!',
@@ -424,7 +424,7 @@ window.QUEST_STOPS = [
     sprite: 'assets/boss_reward.png?v=17',
     teaserSprite: 'assets/boss_reward_closed.png?v=17',
     mimicReveal: true,
-    maxHp: 110,
+    maxHp: 155,
     theme: 'royal-gold',
     teaserName: '??? — GOLDEN TREASURE CHEST',
     teaserClue:
@@ -436,21 +436,21 @@ window.QUEST_STOPS = [
     attacks: [
       {
         name: 'Bling Blindness',
-        damage: 16,
+        damage: 23,
         vfx: 'gold_coins',
         telegraph: false,
         text: 'SPARKLE! Dazzling gold coins & sapphires burst out of the chest!',
       },
       {
         name: 'Treasure Chest Chomp',
-        damage: 17,
+        damage: 24,
         vfx: 'mimic_chomp',
         telegraph: false,
         text: 'CHOMP!! The mimic snaps its gilded lid at your ski tips!',
       },
       {
         name: 'GOLDEN COIN AVALANCHE',
-        damage: 32,
+        damage: 66,
         vfx: 'mega_coins',
         telegraph: true,
         warningText: '💰 The Mimic shakes wildly! GOLDEN COIN AVALANCHE incoming — TAP JUMP!',
