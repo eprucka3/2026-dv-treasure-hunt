@@ -29,7 +29,7 @@ Passcodes may be used to skip to a location without scanning the QR code.
 
 | Stop | Location | Backup Code | URL Hash |
 | :-: | :--- | :--- | :--- |
-| **0** | Christmas Tree (Start) | `TREE0` | `#stop=christmas-tree` |
+| **0** | Christmas Tree (Start) | | `#stop=christmas-tree` |
 | **1** | Top of Red Cloud | `CLOUD1` | `#stop=red-cloud-74k` |
 | **2** | Dragon's Tail | `TAIL2` | `#stop=dragon-tail-9m2` |
 | **3** | Top of Orion (Orion the Cat!) | `MEOW3` | `#stop=orion-cat-4p8` |
