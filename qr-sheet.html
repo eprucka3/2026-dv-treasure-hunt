@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quest Master — Printable QR Code Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #13261d;
+      --red: #9e2a2f;
+      --gold: #d4a642;
+      --blue: #2c5d80;
+      --green: #184d37;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'VT323', monospace;
+      background: #e9efe9;
+      color: var(--ink);
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      background: #fffdf5;
+      border: 4px solid var(--ink);
+      box-shadow: 0 6px 0 var(--ink);
+      padding: 16px;
+    }
+
+    .toolbar h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .toolbar p {
+      font-size: 22px;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .url-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 260px;
+      font-family: monospace;
+      font-size: 15px;
+      padding: 10px 12px;
+      border: 3px solid var(--ink);
+      background: #ffffff;
+    }
+
+    .btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      padding: 11px 14px;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--blue);
+    }
+
+    .btn-print { background: var(--green); }
+    .btn-warn { background: var(--gold); color: var(--ink); }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #2f486b;
+    }
+
+    .qr-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 3px dashed var(--ink);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .qr-card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #d7e2ec;
+      padding-bottom: 6px;
+    }
+
+    .stop-pill {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      background: var(--ink);
+      color: var(--gold);
+      padding: 5px 8px;
+    }
+
+    .plant-where {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--red);
+    }
+
+    .qr-canvas-wrap {
+      padding: 10px;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-canvas-wrap canvas,
+    .qr-canvas-wrap img {
+      width: 196px;
+      height: 196px;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .card-scan-cta {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--ink);
+      margin: 2px 0 0;
+    }
+
+    .card-meta {
+      font-size: 18px;
+      color: #46536b;
+      word-break: break-all;
+    }
+
+    .backup-pill {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      background: #fff5cc;
+      border: 2px solid var(--ink);
+      padding: 5px 8px;
+    }
+
+    .preview-link {
+      font-size: 18px;
+      color: var(--blue);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .qr-grid {
+        max-width: 100%;
+        gap: 10px;
+      }
+      .qr-card {
+        padding: 10px;
+      }
+      .qr-canvas-wrap canvas,
+      .qr-canvas-wrap img {
+        width: 170px;
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="toolbar no-print">
+    <h1>🎄 QUEST MASTER — PRINTABLE QR SHEET</h1>
+    <p>
+      Paste your live GitHub Pages URL below (e.g. <code>https://username.github.io/deer-valley-quest/</code>),
+      then click <strong>PRINT QR SHEET</strong>. Cut along the dashed lines and slip into mini Ziploc baggies for the slopes!
+    </p>
+    <div class="url-row">
+      <input
+        id="base-url-input"
+        class="url-input"
+        type="url"
+        placeholder="https://your-username.github.io/deer-valley-quest/"
+      />
+      <button id="btn-generate" class="btn" type="button">UPDATE QRs</button>
+      <button id="btn-print" class="btn btn-print" type="button">🖨️ PRINT SHEET</button>
+    </div>
+    <p class="status-note" id="status-note">
+      Tip: The red "PLANT AT:" label on each card tells YOU where to hide it (you can fold or trim that top strip if you don't want players seeing it before scanning!).
+    </p>
+  </section>
+
+  <main class="qr-grid" id="qr-grid"></main>
+
+  <script src="stops.js"></script>
+  <script src="qr-lib.js"></script>
+  <script>
+    (() => {
+      const input = document.getElementById('base-url-input');
+      const grid = document.getElementById('qr-grid');
+      const statusNote = document.getElementById('status-note');
+
+      // Auto-populate base URL if opened via HTTP/HTTPS (e.g. GitHub Pages or localhost)
+      const currentHref = window.location.href.split('#')[0].split('?')[0];
+      const inferredBase = currentHref.replace(/qr-sheet\.html$/i, '');
+      input.value = inferredBase.startsWith('http')
+        ? inferredBase
+        : 'https://YOUR-USERNAME.github.io/deer-valley-quest/';
+
+      function buildAllStops() {
+        const cfg = window.QUEST_CONFIG;
+        const list = [
+          {
+            num: 'START #0',
+            plantAt: 'Christmas Tree (Home)',
+            cta: '🎄 SCAN TO START QUEST!',
+            slug: cfg.startStop.slug,
+            backupCode: cfg.startStop.backupCode,
+          },
+        ];
+
+        window.QUEST_STOPS.forEach((stop) => {
+          list.push({
+            num: `STOP #${stop.id}`,
+            plantAt: stop.locationName,
+            cta: '⚔️ SCAN TO FIGHT BOSS!',
+            slug: stop.slug,
+            backupCode: stop.backupCode,
+          });
+        });
+
+        list.push({
+          num: 'FINALE #11',
+          plantAt: 'Home (Finish)',
+          cta: '🏠 SCAN FOR FINAL REWARD!',
+          slug: cfg.finale.slug,
+          backupCode: cfg.finale.backupCode,
+        });
+
+        return list;
+      }
+
+      function normalizeBase(raw) {
+        let base = raw.trim();
+        if (!base) return 'https://YOUR-USERNAME.github.io/deer-valley-quest/';
+        base = base.replace(/index\.html$/i, '');
+        if (!base.endsWith('/')) base += '/';
+        return base;
+      }
+
+      function renderCards() {
+        const base = normalizeBase(input.value);
+        const items = buildAllStops();
+        grid.innerHTML = '';
+
+        items.forEach((item) => {
+          const fullUrl = `${base}#stop=${item.slug}`;
+          const card = document.createElement('article');
+          card.className = 'qr-card';
+
+          const top = document.createElement('div');
+          top.className = 'qr-card-top';
+          top.innerHTML = `
+            <span class="stop-pill">${item.num}</span>
+            <span class="plant-where">PLANT AT: ${item.plantAt}</span>
+          `;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'qr-canvas-wrap';
+          const canvas = window.MiniQR.renderToCanvas(fullUrl, 6);
+          wrap.appendChild(canvas);
+
+          const cta = document.createElement('p');
+          cta.className = 'card-scan-cta';
+          cta.textContent = item.cta;
+
+          const backup = document.createElement('div');
+          backup.className = 'backup-pill';
+          backup.textContent = `BACKUP CODE: ${item.backupCode}`;
+
+          const meta = document.createElement('div');
+          meta.className = 'card-meta no-print';
+          meta.innerHTML = `
+            <div>${fullUrl}</div>
+            <a class="preview-link" href="index.html#stop=${item.slug}" target="_blank" rel="noopener">
+              ▶ Test this stop locally
+            </a>
+          `;
+
+          card.append(top, wrap, cta, backup, meta);
+          grid.appendChild(card);
+        });
+
+        statusNote.textContent = `Generated ${items.length} scannable QR codes pointing to: ${base}`;
+      }
+
+      document.getElementById('btn-generate').addEventListener('click', renderCards);
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') renderCards();
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1317 @@
+/* ==========================================================================
+   DEER VALLEY PIXEL QUEST — Deer Valley Forest Green, Alpine Gold & Cream
+   Retro pixel-art RPG styling harmonized with Deer Valley Resort colors
+   ========================================================================== */
+
+:root {
+  --ink: #13261d;
+  --paper: #fbf8f1;
+  --snow-top: #f7f4ec;
+  --snow-mid: #e4e9e4;
+  --sky-top: #184d37;
+  --sky-bottom: #4b7d65;
+
+  /* Official Deer Valley-inspired palette (Forest Green, Alpine Gold, Burgundy, Trail Blue) */
+  --mario-red: #9e2a2f;
+  --mario-red-dark: #6b181c;
+  --mario-gold: #d4a642;
+  --mario-gold-dark: #966d1a;
+  --mario-green: #184d37;
+  --mario-green-dark: #0d2e20;
+  --mario-blue: #2c5d80;
+  --mario-blue-dark: #193b54;
+  --dark-slate: #243c32;
+  --dark-slate-deep: #13231c;
+
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-body: 'VT323', 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: #dcebf7;
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Fixed Deer Valley Trail Map Artwork Background (iOS Safari safe) */
+.bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('assets/bg_deer_valley.jpg') center center / cover no-repeat;
+}
+
+/* Main Handheld Shell */
+.arcade-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 10px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Top HUD Bar */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-chip {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 9px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.08s ease;
+}
+
+.hud-chip:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.dv-stag-icon {
+  display: block;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.dv-badge-dot {
+  color: var(--mario-green);
+  font-size: 13px;
+}
+
+.hud-star {
+  color: var(--mario-gold-dark);
+  font-size: 13px;
+}
+
+/* Shared Pixel Art Sprite Styling */
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  user-select: none;
+  -webkit-user-drag: none;
+  display: block;
+}
+
+/* Chunky Retro Pixel Buttons */
+.pixel-btn {
+  font-family: var(--font-pixel);
+  border: 4px solid var(--ink);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  letter-spacing: 0.03em;
+  transition: transform 0.06s ease, filter 0.1s ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.pixel-btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: #d9d6cc;
+  color: #5c635c;
+  text-shadow: none;
+  box-shadow: inset 0 -4px 0 #aba699, inset 0 4px 0 #edeae1, 0 5px 0 var(--ink);
+  filter: none;
+}
+
+.btn-red {
+  background: var(--mario-red);
+  box-shadow: inset 0 -4px 0 var(--mario-red-dark), inset 0 4px 0 #c9575c, 0 5px 0 var(--ink);
+}
+
+.btn-red:active:not(:disabled) {
+  box-shadow: inset 0 -2px 0 var(--mario-red-dark), 0 1px 0 var(--ink);
+}
+
+.btn-gold {
+  background: var(--mario-gold);
+  color: var(--ink);
+  text-shadow: 1px 1px 0 rgba(255, 250, 232, 0.55);
+  box-shadow: inset 0 -4px 0 var(--mario-gold-dark), inset 0 4px 0 #f2d88b, 0 5px 0 var(--ink);
+}
+
+.btn-gold:active:not(:disabled) {
+  box-shadow: inset 0 -2px 0 var(--mario-gold-dark), 0 1px 0 var(--ink);
+}
+
+.btn-green {
+  background: var(--mario-green);
+  box-shadow: inset 0 -4px 0 var(--mario-green-dark), inset 0 4px 0 #3a8061, 0 5px 0 var(--ink);
+}
+
+.btn-green:active:not(:disabled) {
+  box-shadow: inset 0 -2px 0 var(--mario-green-dark), 0 1px 0 var(--ink);
+}
+
+.btn-blue {
+  background: var(--mario-blue);
+  box-shadow: inset 0 -4px 0 var(--mario-blue-dark), inset 0 4px 0 #5b8fb5, 0 5px 0 var(--ink);
+}
+
+.btn-blue:active:not(:disabled) {
+  box-shadow: inset 0 -2px 0 var(--mario-blue-dark), 0 1px 0 var(--ink);
+}
+
+.btn-dark {
+  background: var(--dark-slate);
+  box-shadow: inset 0 -4px 0 var(--dark-slate-deep), inset 0 4px 0 #456b5b, 0 5px 0 var(--ink);
+}
+
+.btn-xl {
+  width: 100%;
+  min-height: 58px;
+  font-size: 13px;
+  padding: 14px 16px;
+}
+
+.btn-lg {
+  width: 100%;
+  min-height: 52px;
+  font-size: 12px;
+  padding: 12px 14px;
+}
+
+.btn-md {
+  min-height: 46px;
+  font-size: 11px;
+  padding: 10px 14px;
+}
+
+.btn-sm {
+  min-height: 40px;
+  font-size: 10px;
+  padding: 8px 12px;
+}
+
+.btn-xs {
+  min-height: 34px;
+  font-size: 10px;
+  padding: 6px 10px;
+}
+
+/* RPG Dialog Box */
+.rpg-dialog-box {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 0 0 3px #dfd6c3, 0 5px 0 var(--ink);
+  padding: 12px 14px;
+}
+
+.dialog-heading {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  margin: 0 0 8px;
+  color: var(--mario-green);
+  letter-spacing: 0.04em;
+}
+
+.dialog-copy {
+  font-family: var(--font-body);
+  font-size: 23px;
+  line-height: 1.18;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SCREEN 1: TITLE SCREEN
+   ========================================================================== */
+.wrapped-hero-card {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 7px 0 var(--ink);
+  padding: 18px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.pixel-ribbon {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  background: var(--mario-green);
+  color: #f7e3a8;
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 6px 10px;
+  letter-spacing: 0.06em;
+}
+
+.game-title {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 2px 0 0;
+  color: var(--mario-green);
+  text-shadow: 3px 3px 0 var(--mario-gold);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.title-stage {
+  width: 100%;
+  height: 170px;
+  background: url('assets/arena_mountain.png') center 38% / cover no-repeat;
+  image-rendering: pixelated;
+  border: 4px solid var(--ink);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 18px 8px;
+  overflow: hidden;
+}
+
+.title-skier {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  animation: bobIdle 1.6s steps(4) infinite;
+}
+
+@keyframes bobIdle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ==========================================================================
+   SCREEN 2: NEXT MONSTER CLUE HUB
+   ========================================================================== */
+.quest-banner {
+  background: var(--mario-green);
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 10px 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.banner-step {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: #f7e3a8;
+  margin-bottom: 5px;
+}
+
+.banner-sub {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: #f4f1e8;
+  letter-spacing: 0.04em;
+}
+
+.wanted-card {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--mario-gold), 0 6px 0 var(--ink);
+  padding: 16px 14px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wanted-tag {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  background: var(--mario-green);
+  color: #f7e3a8;
+  border: 2px solid var(--mario-gold);
+  padding: 5px 9px;
+  letter-spacing: 0.05em;
+}
+
+.wanted-stage {
+  width: 100%;
+  min-height: 186px;
+  background: radial-gradient(circle at center, #fdfaf2 0%, #dbe8e0 66%, #9ebaa9 100%);
+  border: 4px solid var(--mario-green);
+  box-shadow: inset 0 0 0 2px var(--mario-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px;
+}
+
+.wanted-crest {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+}
+
+.wanted-sparkles {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 18px;
+  color: var(--mario-gold-dark);
+  letter-spacing: 14px;
+  animation: twinkle 1.2s steps(2) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.wanted-sprite {
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: bossFloat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 6px 0 rgba(19, 38, 29, 0.22));
+}
+
+@keyframes bossFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.wanted-name {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 2px 0 0;
+  color: var(--mario-green);
+}
+
+.wanted-clue {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+.hint-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.hint-box {
+  width: 100%;
+  background: #f6eed9;
+  border: 3px dashed var(--mario-gold-dark);
+  padding: 9px 10px;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.next-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scan-instruction-box {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scan-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.scan-copy {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   SCREEN 3: RETRO RPG BOSS BATTLE
+   ========================================================================== */
+.battle-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.battle-loc-badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.5;
+  background: var(--mario-green);
+  color: #f7e3a8;
+  border: 3px solid var(--paper);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 7px 10px;
+  letter-spacing: 0.04em;
+}
+
+.battle-arena {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: #3a7dc9;
+}
+
+/* Base layer: Cute 16-bit Pixel Art Deer Valley Mountain */
+.arena-sky {
+  position: absolute;
+  inset: 0;
+  background: url('assets/arena_mountain.png') center 28% / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Atmospheric Tint & Sky-Effect Overlay (reusing .arena-mountains layer) */
+.arena-mountains {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Bottom Slope Layer (customized per boss location!) */
+.arena-snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background:
+    repeating-linear-gradient(180deg, #ffffff 0 6px, #e9f4fc 6px 12px);
+  border-top: 4px solid #7aa8cc;
+}
+
+/* --- Location-Specific Tints & Pixel Ground Slopes --- */
+
+/* 1. Red Cloud: Crimson storm tint + storm-lit snow slope */
+.battle-arena[data-theme='storm-red'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(145, 20, 38, 0.56) 0%, rgba(212, 68, 56, 0.34) 60%, rgba(255, 190, 150, 0.16) 100%);
+}
+.battle-arena[data-theme='storm-red'] .arena-snow {
+  background: repeating-linear-gradient(180deg, #fff2f0 0 6px, #f7d9d6 6px 12px);
+  border-top-color: #a63d42;
+}
+
+/* 2. Dragon's Tail: Twilight emerald mist + rocky frost snow slope */
+.battle-arena[data-theme='alpine-dragon'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(16, 86, 70, 0.44) 0%, rgba(44, 158, 126, 0.24) 65%, rgba(190, 245, 224, 0.12) 100%);
+}
+.battle-arena[data-theme='alpine-dragon'] .arena-snow {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(44, 128, 96, 0.16) 28px 36px),
+    repeating-linear-gradient(180deg, #f0fcf7 0 8px, #d2efe2 8px 16px);
+  border-top-color: #2b7a5c;
+}
+
+/* 3. Orion: Starry midnight constellation sky + moonlit starry snow */
+.battle-arena[data-theme='starry-orion'] .arena-mountains {
+  background:
+    radial-gradient(2px 2px at 18% 24%, #fff3a1 99%, transparent),
+    radial-gradient(3px 3px at 42% 16%, #ffffff 99%, transparent),
+    radial-gradient(3px 3px at 47% 20%, #fff3a1 99%, transparent),
+    radial-gradient(3px 3px at 52% 24%, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 76% 14%, #a8e6ff 99%, transparent),
+    radial-gradient(2px 2px at 86% 29%, #fff3a1 99%, transparent),
+    linear-gradient(180deg, rgba(8, 18, 56, 0.72) 0%, rgba(20, 42, 98, 0.52) 65%, rgba(46, 76, 138, 0.34) 100%);
+}
+.battle-arena[data-theme='starry-orion'] .arena-snow {
+  background:
+    radial-gradient(2px 2px at 22% 40%, #fff3a1 99%, transparent),
+    radial-gradient(2px 2px at 66% 58%, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 82% 35%, #fff3a1 99%, transparent),
+    linear-gradient(180deg, #dbe8ff 0%, #adc6f0 100%);
+  border-top-color: #3a5b99;
+}
+
+/* 4. Judge: Royal alpine cobalt tint + pixel stone courthouse terrace */
+.battle-arena[data-theme='court-blue'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(22, 56, 118, 0.4) 0%, rgba(72, 126, 200, 0.2) 70%, transparent 100%);
+}
+.battle-arena[data-theme='court-blue'] .arena-snow {
+  background:
+    repeating-linear-gradient(90deg, rgba(20, 44, 82, 0.14) 0 2px, transparent 2px 32px),
+    repeating-linear-gradient(180deg, #eef2f7 0 16px, #d7e0ec 16px 18px, #e3eaf2 18px 34px);
+  border-top: 4px solid #8a6c28;
+}
+
+/* 5. Wizard: Northern-lights aurora tint + sparkling frost-crystal slope */
+.battle-arena[data-theme='aurora-wizard'] .arena-mountains {
+  background:
+    linear-gradient(125deg, rgba(30, 220, 195, 0.32) 10%, rgba(86, 130, 240, 0.28) 45%, rgba(46, 232, 170, 0.26) 80%),
+    linear-gradient(180deg, rgba(12, 62, 94, 0.45) 0%, rgba(28, 138, 148, 0.22) 70%, transparent 100%);
+}
+.battle-arena[data-theme='aurora-wizard'] .arena-snow {
+  background:
+    radial-gradient(3px 3px at 15% 45%, #7ff8ff 99%, transparent),
+    radial-gradient(3px 3px at 50% 30%, #fff29c 99%, transparent),
+    radial-gradient(3px 3px at 80% 55%, #7ff8ff 99%, transparent),
+    linear-gradient(180deg, #e0fbff 0%, #a9e6f2 100%);
+  border-top-color: #1c96a8;
+}
+
+/* 6. Lady of the Lake: Cool glacial mist + pixel icy blue LAKE with white ripples! */
+.battle-arena[data-theme='icy-lake'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(18, 108, 148, 0.34) 0%, rgba(78, 188, 224, 0.18) 68%, transparent 100%);
+}
+.battle-arena[data-theme='icy-lake'] .arena-snow {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0 14px, transparent 14px 44px) 0 10px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 18px 34px, transparent 34px 70px) 0 28px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 6px 20px, transparent 20px 58px) 0 46px / 100% 4px no-repeat,
+    linear-gradient(180deg, #3db6e8 0%, #2490c7 52%, #196d9e 100%);
+  border-top: 4px solid #dff7ff;
+}
+
+/* 7. East Village Fireplace: Warm sunset hearth glow + cozy wooden lodge floorboards! */
+.battle-arena[data-theme='cozy-lodge'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(146, 54, 18, 0.46) 0%, rgba(224, 126, 46, 0.28) 65%, rgba(255, 214, 148, 0.18) 100%);
+}
+.battle-arena[data-theme='cozy-lodge'] .arena-snow {
+  background:
+    repeating-linear-gradient(90deg, rgba(54, 26, 10, 0.3) 0 3px, transparent 3px 44px),
+    repeating-linear-gradient(180deg, #b87338 0 18px, #854c1e 18px 21px, #a8642d 21px 39px, #7a441a 39px 42px);
+  border-top: 4px solid #5c3314;
+}
+
+/* 8. Green Monster: Lush evergreen forest tint + emerald mossy snow slope */
+.battle-arena[data-theme='emerald-forest'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(16, 84, 44, 0.46) 0%, rgba(56, 162, 86, 0.26) 65%, transparent 100%);
+}
+.battle-arena[data-theme='emerald-forest'] .arena-snow {
+  background:
+    radial-gradient(6px 4px at 14% 38%, #47bd6b 99%, transparent),
+    radial-gradient(8px 4px at 58% 58%, #3aa35a 99%, transparent),
+    radial-gradient(6px 4px at 84% 32%, #47bd6b 99%, transparent),
+    linear-gradient(180deg, #e8fced 0%, #c1ebd0 100%);
+  border-top-color: #1f7a44;
+}
+
+/* 9. Rattler: Warm Utah golden-sunset tint + sun-kissed golden trail slope */
+.battle-arena[data-theme='desert-gold'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(176, 86, 18, 0.44) 0%, rgba(236, 164, 52, 0.28) 65%, rgba(255, 236, 176, 0.16) 100%);
+}
+.battle-arena[data-theme='desert-gold'] .arena-snow {
+  background:
+    repeating-linear-gradient(180deg, #f7e4b5 0 10px, #e8cb89 10px 14px, #f2d99d 14px 24px);
+  border-top-color: #b57322;
+}
+
+/* 10. Reward: Royal blue-gold sunbeam tint + glittering gold-flecked snow slope */
+.battle-arena[data-theme='royal-gold'] .arena-mountains {
+  background: linear-gradient(180deg, rgba(24, 68, 138, 0.34) 0%, rgba(212, 166, 66, 0.28) 68%, rgba(255, 232, 148, 0.2) 100%);
+}
+.battle-arena[data-theme='royal-gold'] .arena-snow {
+  background:
+    radial-gradient(3px 3px at 20% 42%, #ffca28 99%, transparent),
+    radial-gradient(3px 3px at 45% 60%, #ffca28 99%, transparent),
+    radial-gradient(3px 3px at 72% 35%, #ffca28 99%, transparent),
+    radial-gradient(3px 3px at 88% 58%, #fff59d 99%, transparent),
+    linear-gradient(180deg, #fffdf2 0%, #f5e5b3 100%);
+  border-top-color: #c9921e;
+}
+
+/* HP Panels */
+.hp-panel {
+  position: absolute;
+  top: 8px;
+  z-index: 4;
+  width: 47%;
+  background: rgba(255, 253, 245, 0.95);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 5px 7px;
+}
+
+.hp-player {
+  left: 6px;
+}
+
+.hp-boss {
+  right: 6px;
+}
+
+.hp-name-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.hp-name {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  line-height: 1.25;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hp-nums {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: #46536b;
+  align-self: flex-end;
+  margin-top: -2px;
+}
+
+.hp-bar-track {
+  height: 11px;
+  background: #2b2d42;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.hp-bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.25s steps(8);
+}
+
+.hp-fill-player {
+  background: #2b8a5c;
+}
+
+.hp-fill-boss {
+  background: #b53339;
+}
+
+.charge-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.charge-label {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: #593b00;
+}
+
+.charge-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.pip {
+  width: 14px;
+  height: 7px;
+  border: 2px solid var(--ink);
+  background: #dde4ec;
+}
+
+.pip.filled {
+  background: var(--mario-gold);
+}
+
+/* Fighters */
+.fighter {
+  position: absolute;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.16s ease;
+}
+
+.fighter-player {
+  left: 16px;
+}
+
+.fighter-boss {
+  right: 16px;
+}
+
+.fighter-player .pixel-sprite {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  animation: bobIdle 1.4s steps(4) infinite;
+}
+
+.fighter-boss .pixel-sprite {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: bossFloat 1.6s ease-in-out infinite;
+}
+
+.sprite-shadow {
+  width: 72px;
+  height: 10px;
+  background: rgba(23, 23, 40, 0.22);
+  border-radius: 50%;
+  margin-top: -6px;
+}
+
+/* Battle Animations */
+.anim-lunge-right {
+  animation: lungeRight 0.32s ease-out;
+}
+
+@keyframes lungeRight {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(64px) translateY(-12px); }
+  100% { transform: translateX(0); }
+}
+
+.anim-lunge-left {
+  animation: lungeLeft 0.36s ease-out;
+}
+
+@keyframes lungeLeft {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(-62px) translateY(-8px); }
+  100% { transform: translateX(0); }
+}
+
+.anim-mario-jump {
+  z-index: 6;
+}
+
+.anim-mario-jump .pixel-sprite {
+  animation: marioJump 0.66s cubic-bezier(0.22, 0.85, 0.36, 1);
+}
+
+.anim-mario-jump .sprite-shadow {
+  animation: shadowShrink 0.66s cubic-bezier(0.22, 0.85, 0.36, 1);
+}
+
+@keyframes marioJump {
+  0% { transform: translateY(0); }
+  28% { transform: translateY(-76px) rotate(-6deg); }
+  64% { transform: translateY(-80px) rotate(4deg); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes shadowShrink {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(0.5); opacity: 0.45; }
+}
+
+.anim-zoomies {
+  animation: zoomiesDash 0.65s linear;
+}
+
+@keyframes zoomiesDash {
+  0% { transform: translateX(0) translateY(0) scaleY(1); }
+  15% { transform: translateX(-40px) translateY(30px) scaleY(0.58) scaleX(1.15); }
+  45% { transform: translateX(-235px) translateY(30px) scaleY(0.58) scaleX(1.15); }
+  75% { transform: translateX(-120px) translateY(30px) scaleY(0.58) scaleX(-1.15); }
+  100% { transform: translateX(0) translateY(0) scaleY(1); }
+}
+
+.anim-hit-flash {
+  animation: hitFlash 0.36s steps(4);
+}
+
+@keyframes hitFlash {
+  0%, 100% { filter: none; }
+  25%, 75% { filter: brightness(3.2) saturate(0.2); }
+}
+
+.anim-telegraph {
+  animation: telegraphPulse 0.45s steps(2) infinite;
+}
+
+@keyframes telegraphPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+  50% { transform: scale(1.07); filter: drop-shadow(0 0 8px #ffeb3b); }
+}
+
+.anim-defeated {
+  animation: bossDefeat 0.7s ease-in forwards;
+}
+
+@keyframes bossDefeat {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(50px) rotate(24deg) scale(0.4); opacity: 0; }
+}
+
+.arena-shake {
+  animation: arenaShake 0.32s steps(4);
+}
+
+@keyframes arenaShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 4px); }
+  50% { transform: translate(6px, -4px); }
+  75% { transform: translate(-4px, -3px); }
+}
+
+/* Pixel FX Canvas + Floating Numbers */
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.damage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.dmg-pop {
+  position: absolute;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 var(--ink), -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink);
+  animation: floatDamage 0.85s ease-out forwards;
+}
+
+.dmg-pop.heal {
+  color: #7dff9b;
+}
+
+.dmg-pop.dodge {
+  color: #ffe95c;
+  font-size: 13px;
+}
+
+.dmg-pop.crit {
+  color: #ffdd40;
+  font-size: 18px;
+}
+
+@keyframes floatDamage {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  30% { transform: translateY(-22px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-48px) scale(0.95); opacity: 0; }
+}
+
+/* Battle Dialog & Buttons */
+.battle-dialog {
+  min-height: 76px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.battle-dialog.warning-state {
+  background: #fff3b0;
+  border-color: var(--mario-red);
+}
+
+.battle-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.battle-btn {
+  min-height: 60px;
+  padding: 10px 8px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.battle-btn-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  min-height: 56px;
+}
+
+.battle-btn .btn-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.battle-btn .btn-main {
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.battle-btn .btn-sub {
+  font-size: 8px;
+  opacity: 0.9;
+}
+
+.jump-urgent {
+  animation: jumpPulse 0.55s ease-in-out infinite;
+}
+
+@keyframes jumpPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.battle-end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   SCREEN 4: HOME AGAIN — WRAPPED FINALE DECK
+   ========================================================================== */
+.wrapped-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wrapped-progress-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.wrapped-dot {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid var(--ink);
+}
+
+.wrapped-dot.active {
+  background: var(--mario-gold);
+}
+
+.wrapped-slide {
+  border: 4px solid var(--ink);
+  box-shadow: 0 7px 0 var(--ink);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.slide-red { background: #f5e6e4; }
+.slide-blue { background: #e3ecf2; }
+.slide-green { background: #e1ede6; }
+.slide-gold { background: #f6eedc; }
+
+.wrapped-big-title {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ink);
+}
+
+.wrapped-sub {
+  margin: -4px 0 0;
+  font-size: 21px;
+}
+
+.wrapped-hero-img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.stat-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-tile {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-val {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--mario-red);
+}
+
+.stat-lbl {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.rank-badge {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  background: var(--mario-green);
+  color: #f7e3a8;
+  border: 3px solid var(--ink);
+  padding: 9px 12px;
+  line-height: 1.4;
+}
+
+.wrapped-callout {
+  width: 100%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  padding: 10px;
+  font-size: 22px;
+}
+
+.finale-trophy-grid,
+.trophy-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.trophy-card {
+  background: var(--paper);
+  border: 3px solid var(--mario-green);
+  box-shadow: inset 0 0 0 2px #dfd3b8, 0 3px 0 var(--ink);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.trophy-card.locked {
+  background: #e1e5e1;
+  border-color: #6b7a71;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: default;
+}
+
+.trophy-card.locked img {
+  filter: brightness(0) opacity(0.28);
+}
+
+.trophy-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.trophy-title {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+.trophy-loc {
+  font-size: 17px;
+  color: #46536b;
+  line-height: 1;
+}
+
+.finale-scene-frame {
+  width: 100%;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  background: #2b1d14;
+  overflow: hidden;
+}
+
+.finale-scene-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.treasure-duo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.treasure-duo img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.wrapped-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   MODALS (TROPHY CASE, BACKUP CODE, DEBUG)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 20, 38, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-backdrop[hidden],
+.screen[hidden],
+[hidden] {
+  display: none !important;
+}
+
+.modal-window {
+  width: 100%;
+  max-width: 440px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-title {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  margin: 0;
+}
+
+.modal-sub {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.code-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pixel-input {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  padding: 12px;
+  border: 4px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.code-error {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--mario-red);
+  text-align: center;
+}
+
+.modal-footer-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.debug-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.debug-row-btn {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 9px;
+  padding: 10px 10px;
+  min-height: 40px;
+}

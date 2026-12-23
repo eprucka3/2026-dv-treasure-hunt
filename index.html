@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deer Valley Pixel Quest — Christmas Ski RPG</title>
+  <meta name="description" content="Retro 16-bit Mario-style pixel RPG treasure hunt across Deer Valley Resort for Christmas!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=19" />
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+
+  <div class="arcade-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar" id="hud-bar">
+      <button class="hud-chip hud-brand" id="btn-home-hud" type="button" title="Quest Overview">
+        <svg class="dv-stag-icon" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#184d37" stroke="#13261d" stroke-width="2"/>
+          <path d="M12 15 L9 10 L7 7 M9 10 L11 7 M20 15 L23 10 L25 7 M23 10 L21 7" stroke="#f7e3a8" stroke-width="2" fill="none" stroke-linecap="square"/>
+          <polygon points="12,15 20,15 18,24 14,24" fill="#fbf8f1"/>
+          <rect x="13" y="17" width="2" height="2" fill="#184d37"/>
+          <rect x="17" y="17" width="2" height="2" fill="#184d37"/>
+          <rect x="15" y="21" width="2" height="2" fill="#13261d"/>
+        </svg>
+        <span id="hud-progress-text">0 / 10</span>
+      </button>
+      <div class="hud-actions">
+        <button class="hud-chip" id="btn-trophy-case" type="button">
+          <span class="dv-badge-dot" aria-hidden="true">◆</span> <span class="hud-label">MONSTERS</span>
+        </button>
+        <button class="hud-chip" id="btn-mute" type="button" aria-label="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <main class="screen-root" id="screen-root">
+      <!-- ==================== SCREEN 1: TITLE / CHRISTMAS TREE START ==================== -->
+      <section class="screen" id="screen-title" hidden>
+        <div class="wrapped-hero-card">
+          <div class="pixel-ribbon">CHRISTMAS EDITION</div>
+          <h1 class="game-title" id="title-heading">DEER VALLEY<br />PIXEL QUEST</h1>
+          <div class="title-stage">
+            <img class="pixel-sprite title-skier" src="assets/domino.png?v=19" alt="Domino the skiing dog" />
+          </div>
+          <div class="rpg-dialog-box">
+            <p class="dialog-heading" id="start-intro-title">A FESTIVE EMERGENCY!</p>
+            <p class="dialog-copy" id="start-intro-text"></p>
+          </div>
+          <button class="pixel-btn btn-red btn-xl" id="btn-start-quest" type="button">
+            ▶ PRESS START!
+          </button>
+          <button class="pixel-btn btn-blue btn-md" id="btn-enter-code-title" type="button">
+            🔑 ENTER BACKUP CODE
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: NEXT MONSTER CLUE HUB ==================== -->
+      <section class="screen" id="screen-next" hidden>
+        <div class="quest-banner" id="next-banner">
+          <span class="banner-step" id="next-step-label">NEXT MONSTER #1</span>
+          <span class="banner-sub" id="next-banner-sub">FIND THIS LOCATION &amp; SCAN QR!</span>
+        </div>
+
+        <div class="wanted-card" id="wanted-card">
+          <div class="wanted-header">
+            <span class="wanted-tag" id="next-monster-tag">NEW MONSTER SPOTTED!</span>
+          </div>
+          <div class="wanted-stage" id="wanted-stage">
+            <div class="wanted-crest" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24">
+                <circle cx="16" cy="16" r="15" fill="#184d37" stroke="#d4a642" stroke-width="2"/>
+                <path d="M12 15 L9 10 L7 7 M9 10 L11 7 M20 15 L23 10 L25 7 M23 10 L21 7" stroke="#f7e3a8" stroke-width="2" fill="none" stroke-linecap="square"/>
+                <polygon points="12,15 20,15 18,24 14,24" fill="#fbf8f1"/>
+                <rect x="13" y="17" width="2" height="2" fill="#184d37"/>
+                <rect x="17" y="17" width="2" height="2" fill="#184d37"/>
+                <rect x="15" y="21" width="2" height="2" fill="#13261d"/>
+              </svg>
+            </div>
+            <div class="wanted-sparkles" aria-hidden="true">✦ ✧ ✦</div>
+            <img class="pixel-sprite wanted-sprite" id="next-monster-img" src="" alt="Next monster clip art" />
+          </div>
+          <h2 class="wanted-name" id="next-monster-name">???</h2>
+          <p class="wanted-clue" id="next-monster-clue"></p>
+        </div>
+
+        <div class="next-actions">
+          <div class="scan-instruction-box">
+            <span class="scan-icon">📷</span>
+            <p class="scan-copy">
+              Ski to this spot and scan the <strong>QR code</strong> with your phone camera to start the boss fight!
+            </p>
+          </div>
+          <button class="pixel-btn btn-blue btn-lg" id="btn-open-code-modal" type="button">
+            🔑 CAN'T SCAN? ENTER CODE
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: RETRO RPG BOSS BATTLE ==================== -->
+      <section class="screen" id="screen-battle" hidden>
+        <div class="battle-header">
+          <span class="battle-loc-badge" id="battle-loc-badge">STOP 1 • TOP OF RED CLOUD</span>
+        </div>
+
+        <!-- Battle Arena -->
+        <div class="battle-arena" id="battle-arena">
+          <div class="arena-sky" aria-hidden="true"></div>
+          <div class="arena-mountains" aria-hidden="true"></div>
+          <div class="arena-snow" aria-hidden="true"></div>
+
+          <!-- Boss HP Bar (top-right) -->
+          <div class="hp-panel hp-boss">
+            <div class="hp-name-row">
+              <span class="hp-name" id="boss-name-hud">CRIMSON CUMULUS</span>
+              <span class="hp-nums" id="boss-hp-text">70/70</span>
+            </div>
+            <div class="hp-bar-track">
+              <div class="hp-bar-fill hp-fill-boss" id="boss-hp-bar"></div>
+            </div>
+          </div>
+
+          <!-- Player Energy Bar (top-left) -->
+          <div class="hp-panel hp-player">
+            <div class="hp-name-row">
+              <span class="hp-name" id="player-name-hud">DOMINO</span>
+              <span class="hp-nums" id="player-hp-text">EN 100/100</span>
+            </div>
+            <div class="hp-bar-track">
+              <div class="hp-bar-fill hp-fill-player" id="player-hp-bar"></div>
+            </div>
+            <div class="charge-row">
+              <span class="charge-label">SUPER</span>
+              <div class="charge-pips" id="charge-pips">
+                <span class="pip"></span>
+                <span class="pip"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sprites -->
+          <div class="fighter fighter-player" id="fighter-player">
+            <img class="pixel-sprite" id="battle-skier-img" src="assets/domino.png?v=19" alt="Domino on skis" />
+            <div class="sprite-shadow"></div>
+          </div>
+
+          <div class="fighter fighter-boss" id="fighter-boss">
+            <img class="pixel-sprite" id="battle-boss-img" src="" alt="Boss Monster" />
+            <div class="sprite-shadow"></div>
+          </div>
+
+          <!-- Custom Pixel Attack VFX Canvas -->
+          <canvas class="fx-canvas" id="fx-canvas" width="360" height="220"></canvas>
+
+          <!-- Floating Damage Popups -->
+          <div class="damage-layer" id="damage-layer"></div>
+        </div>
+
+        <!-- RPG Dialog Box -->
+        <div class="rpg-dialog-box battle-dialog" id="battle-dialog">
+          <p class="dialog-copy" id="battle-log">A wild monster blocks the trail!</p>
+        </div>
+
+        <!-- Big Glove-Friendly Battle Controls -->
+        <div class="battle-controls" id="battle-controls">
+          <button class="pixel-btn btn-red battle-btn" id="btn-attack" type="button">
+            <span class="btn-icon" id="btn-attack-icon">🐾</span>
+            <span class="btn-main" id="btn-attack-label">BARK!</span>
+          </button>
+          <button class="pixel-btn btn-gold battle-btn" id="btn-power" type="button" disabled>
+            <span class="btn-icon" id="btn-power-icon">❄️</span>
+            <span class="btn-main" id="btn-power-label">POWDER BLAST</span>
+            <span class="btn-sub" id="btn-power-sub">CHARGE 0/2</span>
+          </button>
+          <button class="pixel-btn btn-green battle-btn battle-btn-wide" id="btn-special" type="button">
+            <span class="btn-icon" id="btn-special-icon">💤</span>
+            <span class="btn-main" id="btn-special-label">DOGGY NAP (+35 EN)</span>
+          </button>
+        </div>
+
+        <!-- Post-Battle Actions (Victory or Sleepy Nap) -->
+        <div class="battle-end-actions" id="battle-end-actions" hidden>
+          <button class="pixel-btn btn-gold btn-xl" id="btn-discover-next" type="button">
+            ★ DISCOVER NEXT MONSTER!
+          </button>
+          <button class="pixel-btn btn-red btn-xl" id="btn-retry-battle" type="button" hidden>
+            💤 TOO SLEEPY! TRY AGAIN
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: HOME — WRAPPED FINALE ==================== -->
+      <section class="screen" id="screen-finale" hidden>
+        <div class="wrapped-deck">
+          <div class="wrapped-progress-dots" id="wrapped-dots"></div>
+
+          <!-- Card 0: Grand Celebration & Final Reward -->
+          <article class="wrapped-slide slide-gold" data-slide="0">
+            <div class="pixel-ribbon">2026 CHRISTMAS SKI WRAPPED</div>
+            <h2 class="wrapped-big-title" id="finale-headline">DEER VALLEY CONQUERED!</h2>
+            <div class="finale-scene-frame">
+              <img class="pixel-sprite finale-scene-img" src="assets/four_dogs.png?v=15" alt="All four family dogs hanging out together at Christmas" />
+            </div>
+            <div class="rank-badge">★ LEGENDARY POWDER HERO ★</div>
+            <div class="rpg-dialog-box">
+              <p class="dialog-heading" id="treasure-title">🎁 FINAL REWARD!</p>
+              <p class="dialog-copy" id="treasure-message"></p>
+            </div>
+          </article>
+
+          <!-- Card 1: Full Trophy Case -->
+          <article class="wrapped-slide slide-green" data-slide="1" hidden>
+            <div class="pixel-ribbon">MONSTER TROPHY CASE</div>
+            <h2 class="wrapped-big-title">ALL 10 FOES!</h2>
+            <p class="wrapped-sub">Tap any monster to replay its boss fight!</p>
+            <div class="finale-trophy-grid" id="finale-trophy-grid"></div>
+            <button class="pixel-btn btn-red btn-md" id="btn-replay-orion" type="button">
+              🐱 REMATCH ORION!
+            </button>
+          </article>
+
+          <div class="wrapped-nav">
+            <button class="pixel-btn btn-dark btn-md" id="btn-slide-prev" type="button">◀ BACK</button>
+            <button class="pixel-btn btn-gold btn-md" id="btn-slide-next" type="button">NEXT ▶</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: TROPHY CASE / MONSTER DEX ==================== -->
+  <div class="modal-backdrop" id="modal-trophies" hidden>
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 MONSTER TROPHY CASE</h2>
+        <button class="pixel-btn btn-red btn-xs" id="btn-close-trophies" type="button">✕</button>
+      </div>
+      <p class="modal-sub">Tap any defeated monster to replay its battle!</p>
+      <div class="trophy-grid" id="trophy-grid"></div>
+      <div class="modal-footer-row">
+        <button class="pixel-btn btn-dark btn-xs" id="btn-reset-quest" type="button">RESET PROGRESS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP PASSCODE ENTRY ==================== -->
+  <div class="modal-backdrop" id="modal-code" hidden>
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 class="modal-title">🔑 BACKUP CODE</h2>
+        <button class="pixel-btn btn-red btn-xs" id="btn-close-code" type="button">✕</button>
+      </div>
+      <p class="modal-sub">Snowed-over QR code? Type the stop's backup secret word below:</p>
+      <form id="code-form" class="code-form">
+        <input
+          type="text"
+          id="code-input"
+          class="pixel-input"
+          placeholder="e.g. TREE0"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <p class="code-error" id="code-error" hidden></p>
+        <button class="pixel-btn btn-green btn-lg" type="submit">UNLOCK STOP!</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TEST / QUEST MASTER DRAWER (5x tap title) ==================== -->
+  <div class="modal-backdrop" id="modal-debug" hidden>
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 class="modal-title">🛠️ QUEST MASTER PREVIEW</h2>
+        <button class="pixel-btn btn-red btn-xs" id="btn-close-debug" type="button">✕</button>
+      </div>
+      <p class="modal-sub">Jump directly to any stop to test battles &amp; clues before printing QR codes:</p>
+      <div class="debug-list" id="debug-list"></div>
+    </div>
+  </div>
+
+  <script src="stops.js?v=19"></script>
+  <script src="sfx.js?v=19"></script>
+  <script src="game.js?v=19"></script>
+</body>
+</html>
