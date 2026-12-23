@@ -29,7 +29,7 @@ Passcodes may be used to skip to a location without scanning the QR code.
 
 | Stop | Location | Backup Code | URL Hash |
 | :-: | :--- | :--- | :--- |
-| **0** | [Christmas Tree (Start)](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=christmas-tree) | | `#stop=christmas-tree` |
+| **0** | [Christmas Tree](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=christmas-tree) | | `#stop=christmas-tree` |
 | **1** | [Top of Red Cloud](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=red-cloud-74k) | `CLOUD1` | `#stop=red-cloud-74k` |
 | **2** | [Dragon's Tail](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=dragon-tail-9m2) | `TAIL2` | `#stop=dragon-tail-9m2` |
 | **3** | [Top of Orion](https://eprucka3.github.io/2026-dv-treasure-hunt/#stop=orion-cat-4p8) | `MEOW3` | `#stop=orion-cat-4p8` |
