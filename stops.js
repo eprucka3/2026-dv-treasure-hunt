@@ -176,7 +176,7 @@ window.QUEST_STOPS = [
     theme: 'court-blue',
     teaserName: '??? — POWDERED WIG FOE',
     teaserClue:
-      'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel over Flagstaff!',
+      'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel!',
     revealLocation: 'Ski to the TOP OF JUDGE!',
     introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You are charged with EXCESSIVE FUN!"',
     victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod.',
