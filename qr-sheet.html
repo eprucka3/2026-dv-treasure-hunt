@@ -243,7 +243,7 @@
             plantAt: 'Christmas Tree (Home)',
             cta: '🎄 SCAN TO START QUEST!',
             slug: cfg.startStop.slug,
-            backupCode: cfg.startStop.backupCode,
+            backupCode: null,
           },
         ];
 
@@ -302,10 +302,6 @@
           cta.className = 'card-scan-cta';
           cta.textContent = item.cta;
 
-          const backup = document.createElement('div');
-          backup.className = 'backup-pill';
-          backup.textContent = `BACKUP CODE: ${item.backupCode}`;
-
           const meta = document.createElement('div');
           meta.className = 'card-meta no-print';
           meta.innerHTML = `
@@ -315,7 +311,14 @@
             </a>
           `;
 
-          card.append(top, wrap, cta, backup, meta);
+          card.append(top, wrap, cta);
+          if (item.backupCode) {
+            const backup = document.createElement('div');
+            backup.className = 'backup-pill';
+            backup.textContent = `BACKUP CODE: ${item.backupCode}`;
+            card.append(backup);
+          }
+          card.append(meta);
           grid.appendChild(card);
         });
 

@@ -14,7 +14,6 @@ window.QUEST_CONFIG = {
   cabinSprite: 'assets/home_cabin.png?v=15',
   startStop: {
     slug: 'christmas-tree',
-    backupCode: 'TREE0',
     locationName: 'The Christmas Tree',
     introTitle: 'A FESTIVE EMERGENCY!',
     introText:

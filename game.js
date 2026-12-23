@@ -81,7 +81,6 @@
     startIntroTitle: document.getElementById('start-intro-title'),
     startIntroText: document.getElementById('start-intro-text'),
     btnStartQuest: document.getElementById('btn-start-quest'),
-    btnEnterCodeTitle: document.getElementById('btn-enter-code-title'),
 
     nextStepLabel: document.getElementById('next-step-label'),
     nextBannerSub: document.getElementById('next-banner-sub'),
@@ -1152,12 +1151,6 @@
     const code = rawCode.trim().toUpperCase().replace(/\s+/g, '');
     if (!code) return;
 
-    if (code === CONFIG.startStop.backupCode.toUpperCase()) {
-      els.modalCode.hidden = true;
-      window.location.hash = `#stop=${CONFIG.startStop.slug}`;
-      return;
-    }
-
     if (code === CONFIG.finale.backupCode.toUpperCase()) {
       els.modalCode.hidden = true;
       window.location.hash = `#stop=${CONFIG.finale.slug}`;
@@ -1191,7 +1184,7 @@
       els.debugList.appendChild(btn);
     };
 
-    addRow('0. Christmas Tree (Start)', CONFIG.startStop.backupCode, () => {
+    addRow('0. Christmas Tree (Start)', 'START', () => {
       window.location.hash = `#stop=${CONFIG.startStop.slug}`;
     });
 
@@ -1264,7 +1257,6 @@
     renderNextMonsterScreen(1);
   });
 
-  els.btnEnterCodeTitle.addEventListener('click', openCodeModal);
   els.btnOpenCodeModal.addEventListener('click', openCodeModal);
   els.btnCloseCode.addEventListener('click', () => {
     SFX.click();
