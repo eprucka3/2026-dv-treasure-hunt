@@ -175,7 +175,7 @@ window.QUEST_STOPS = [
     teaserName: '??? — POWDERED WIG FOE',
     teaserClue:
       'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel!',
-    introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You have been charged with skiing too fast!"',
+    introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You have been charged with breaking the DV speed limit!"',
     victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod.',
     attacks: [
       {
@@ -260,7 +260,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
-    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points down the run toward delicious smells...',
+    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points down the gondola toward delicious smells...',
     attacks: [
       {
         name: 'Slime Snowball Lob',
@@ -301,10 +301,10 @@ window.QUEST_STOPS = [
     isFoodStop: true,
     teaserName: '??? — DELICIOUS LODGE BOSS',
     teaserClue:
-      'GRUMBLE... A legendary monster of steaming turkey chili and hot cocoa awaits by a cozy fire at the newest base lodge!',
+      'A legendary monster stands guard behind the map at the entrance to the newest resturaunt at the other end of the gondola!',
     introLine: 'THE TURKEY CHILI BOSS bubbles toward you smelling AMAZING! Defeat it by EATING IT!',
     victoryLine:
-      'BURP!! FULL ENERGY RESTORED! Grab real Deer Valley turkey chili and hot cocoa at East Village Lodge!',
+      'FULL ENERGY RESTORED! Grab a chicken sandwhich to fuel you on your journey.',
     attacks: [
       {
         name: 'Turkey Chili Splash',
