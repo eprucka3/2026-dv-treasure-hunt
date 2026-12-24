@@ -200,7 +200,7 @@
   <section class="toolbar no-print">
     <h1>🎄 QUEST MASTER — PRINTABLE QR SHEET</h1>
     <p>
-      Paste your live GitHub Pages URL below (e.g. <code>https://username.github.io/deer-valley-quest/</code>),
+      Paste your live GitHub Pages URL below (e.g. <code>https://eprucka3.github.io/2026-dv-treasure-hunt/</code>),
       then click <strong>PRINT QR SHEET</strong>. Cut along the dashed lines and slip into mini Ziploc baggies for the slopes!
     </p>
     <div class="url-row">
@@ -208,7 +208,7 @@
         id="base-url-input"
         class="url-input"
         type="url"
-        placeholder="https://your-username.github.io/deer-valley-quest/"
+        placeholder="https://eprucka3.github.io/2026-dv-treasure-hunt/"
       />
       <button id="btn-generate" class="btn" type="button">UPDATE QRs</button>
       <button id="btn-print" class="btn btn-print" type="button">🖨️ PRINT SHEET</button>
@@ -233,7 +233,7 @@
       const inferredBase = currentHref.replace(/qr-sheet\.html$/i, '');
       input.value = inferredBase.startsWith('http')
         ? inferredBase
-        : 'https://YOUR-USERNAME.github.io/deer-valley-quest/';
+        : 'https://eprucka3.github.io/2026-dv-treasure-hunt/';
 
       function buildAllStops() {
         const cfg = window.QUEST_CONFIG;
@@ -270,7 +270,7 @@
 
       function normalizeBase(raw) {
         let base = raw.trim();
-        if (!base) return 'https://YOUR-USERNAME.github.io/deer-valley-quest/';
+        if (!base) return 'https://eprucka3.github.io/2026-dv-treasure-hunt/';
         base = base.replace(/index\.html$/i, '');
         if (!base.endsWith('/')) base += '/';
         return base;
@@ -302,23 +302,7 @@
           cta.className = 'card-scan-cta';
           cta.textContent = item.cta;
 
-          const meta = document.createElement('div');
-          meta.className = 'card-meta no-print';
-          meta.innerHTML = `
-            <div>${fullUrl}</div>
-            <a class="preview-link" href="index.html#stop=${item.slug}" target="_blank" rel="noopener">
-              ▶ Test this stop locally
-            </a>
-          `;
-
           card.append(top, wrap, cta);
-          if (item.backupCode) {
-            const backup = document.createElement('div');
-            backup.className = 'backup-pill';
-            backup.textContent = `BACKUP CODE: ${item.backupCode}`;
-            card.append(backup);
-          }
-          card.append(meta);
           grid.appendChild(card);
         });
 
