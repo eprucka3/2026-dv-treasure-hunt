@@ -244,14 +244,13 @@
       }
 
       case 'cats_playing': {
-        // Adorable floating pixel hearts & stars over Orion and Astrid playing!
+        // Playful golden pixel motion-sparks & snow puffs around Orion and Astrid!
         for (let i = 0; i < 6; i++) {
-          const ox = bx - 32 + i * 14 + Math.sin(t * 10 + i) * 6;
-          const oy = by - 16 - t * 66 - (i % 3) * 14;
-          const col = i % 2 === 0 ? '#ff6b81' : '#ffca28';
-          pxRect(ox, oy, 8, 8, col);
-          pxRect(ox - 4, oy - 4, 4, 4, col);
-          pxRect(ox + 8, oy - 4, 4, 4, col);
+          const ang = (i / 6) * Math.PI * 2 + t * 5;
+          const rad = 22 + Math.sin(t * Math.PI) * 24;
+          const ox = bx + Math.cos(ang) * rad;
+          const oy = by - 8 + Math.sin(ang) * (rad * 0.7);
+          pxRect(ox, oy, 6, 6, i % 2 === 0 ? '#ffca28' : '#ffffff');
         }
         break;
       }

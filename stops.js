@@ -127,7 +127,7 @@ window.QUEST_STOPS = [
     sprite: 'assets/boss_orion.png?v=15',
     astridRescue: true,
     astridSprite: 'assets/astrid.png?v=26',
-    playTogetherSprite: 'assets/orion_astrid_play.png?v=26',
+    playTogetherSprite: 'assets/orion_astrid_play.png?v=27',
     maxHp: 125,
     theme: 'starry-orion',
     teaserName: '??? — FAMILIAR FELINE',
