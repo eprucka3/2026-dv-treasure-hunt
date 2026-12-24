@@ -636,7 +636,7 @@ body {
   border-top: 4px solid #dff7ff;
 }
 
-/* 7. East Village Fireplace: Warm sunset hearth glow + cozy wooden lodge floorboards! */
+/* 7. East Village: Warm sunset hearth glow + cozy wooden lodge floorboards! */
 .battle-arena[data-theme='cozy-lodge'] .arena-mountains {
   background: linear-gradient(180deg, rgba(146, 54, 18, 0.46) 0%, rgba(224, 126, 46, 0.28) 65%, rgba(255, 214, 148, 0.18) 100%);
 }
