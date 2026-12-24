@@ -623,7 +623,7 @@ body {
   border-top-color: #1c96a8;
 }
 
-/* 6. Lady of the Lake: Cool glacial mist + pixel icy blue LAKE with white ripples! */
+/* 8. Lady of the Lake: Cool glacial mist + pixel icy blue LAKE with white ripples! */
 .battle-arena[data-theme='icy-lake'] .arena-mountains {
   background: linear-gradient(180deg, rgba(18, 108, 148, 0.34) 0%, rgba(78, 188, 224, 0.18) 68%, transparent 100%);
 }
@@ -647,7 +647,7 @@ body {
   border-top: 4px solid #5c3314;
 }
 
-/* 8. Green Monster: Lush evergreen forest tint + emerald mossy snow slope */
+/* 6. Green Monster: Lush evergreen forest tint + emerald mossy snow slope */
 .battle-arena[data-theme='emerald-forest'] .arena-mountains {
   background: linear-gradient(180deg, rgba(16, 84, 44, 0.46) 0%, rgba(56, 162, 86, 0.26) 65%, transparent 100%);
 }
