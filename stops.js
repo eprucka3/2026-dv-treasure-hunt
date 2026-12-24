@@ -17,7 +17,7 @@ window.QUEST_CONFIG = {
     locationName: 'The Christmas Tree',
     introTitle: 'A FESTIVE EMERGENCY!',
     introText:
-      'Ten mischievous mountain monsters have hidden the Christmas treasure across Deer Valley! Strap on Domino’s skis, bark down each run’s guardian, and unlock the next clue!',
+      'Someone has stolen Domino’s Christmas present! Track it down to save Christmas!',
   },
   finale: {
     slug: 'home-sweet-home-xmas',
@@ -26,7 +26,7 @@ window.QUEST_CONFIG = {
     headline: 'DEER VALLEY CONQUERED!',
     treasureTitle: '🎁 FINAL REWARD!',
     treasureMessage:
-      'Congratulations! Domino made his way back home to celebrate with his family. Merry Christmas!',
+      'As Domino follows the pawprints back home, he sees a striped tail disappear. His present has been returned! Merry Christmas!',
   },
 };
 
@@ -46,7 +46,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'A grumpy crimson thunderhead is floating above Silver Lake! Ride up to its snowy peak to face it.',
     introLine: 'A grumpy CRIMSON CUMULUS floats out of the blizzard! "NO BLUEBIRD SKIES FOR YOU!"',
-    victoryLine: 'The red storm breaks into golden sunshine! A mysterious scaly trail leads onward...',
+    victoryLine: 'The red storm breaks into golden sunshine, but no present is found! A mysterious scaly trail leads onward...',
     attacks: [
       {
         name: 'Ruby Snow-Squall',
@@ -134,7 +134,7 @@ window.QUEST_STOPS = [
       'Hold everything... those tabby stripes, that royal stare, those twinkling stars?! A VERY familiar cat rules Empire Peak!',
     introLine: 'ORION descends from the constellations! He stares directly into your soul. *MEOW.*',
     victoryLine:
-      'Orion is completely distracted playing with Astrid in the snow! Domino sneaks right past them and grabs the next clue!',
+      'Orion is completely distracted playing with Astrid in the snow! Domino sneaks right past them and spots a jury notice in the snow!',
     attacks: [
       {
         name: 'Surprise Ankle Bite',
@@ -175,7 +175,7 @@ window.QUEST_STOPS = [
     teaserName: '??? — POWDERED WIG FOE',
     teaserClue:
       'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel!',
-    introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You are charged with EXCESSIVE FUN!"',
+    introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You have been charged with skiing too fast!"',
     victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod.',
     attacks: [
       {
@@ -346,7 +346,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'Refueled and ready! Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
-    victoryLine: 'The Green Monster giggles, gives you a giant fuzzy high-five, and points toward a rattling sound...',
+    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points toward a rattling sound...',
     attacks: [
       {
         name: 'Slime Snowball Lob',
@@ -386,7 +386,7 @@ window.QUEST_STOPS = [
     theme: 'desert-gold',
     teaserName: '??? — SHAKING SERPENT',
     teaserClue:
-      '*Tssss-chk-chk-chk!* A coiled serpent wearing tiny ski goggles is shaking its segmented tail in the snow!',
+      '*Tssss-chk-chk-chk!* A coiled serpent is shaking its segmented tail in the snow!',
     introLine: '*CHK-CHK-CHK!* SNOW RATTLER adjusts its tiny ski goggles and hisses with style!',
     victoryLine: 'Snow Rattler ties itself into a festive Christmas bow! Something golden glints on Bald Mountain...',
     attacks: [
@@ -430,11 +430,11 @@ window.QUEST_STOPS = [
     theme: 'royal-gold',
     teaserName: '??? — GOLDEN TREASURE CHEST',
     teaserClue:
-      'Almost there! A gleaming, completely innocent-looking golden treasure chest waits on Bald Mountain...',
+      'Success! A gleaming, golden treasure chest waits for you on Bald Mountain...',
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
-      'CHING!! ALL 10 MOUNTAIN MONSTERS DEFEATED!! Time to head HOME for your reward!',
+      'CHING!! ALL 10 MOUNTAIN MONSTERS DEFEATED!! A trail of pawprints leads back home.',
     attacks: [
       {
         name: 'Bling Blindness',
