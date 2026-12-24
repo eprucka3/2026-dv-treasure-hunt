@@ -130,6 +130,30 @@
       color: var(--red);
     }
 
+    .card-notice {
+      width: 100%;
+      text-align: center;
+      color: var(--green);
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+
+    .card-notice-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--green);
+      margin: 0 0 4px;
+      line-height: 1.35;
+    }
+
+    .card-notice-sub {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
     .qr-canvas-wrap {
       padding: 10px;
       background: #ffffff;
@@ -293,6 +317,13 @@
             <span class="plant-where">PLANT AT: ${item.plantAt}</span>
           `;
 
+          const notice = document.createElement('div');
+          notice.className = 'card-notice';
+          notice.innerHTML = `
+            <p class="card-notice-title">Prucka Family Christmas Treasure Hunt</p>
+            <p class="card-notice-sub">Please Leave for Pickup by Matt and Alex on 12/25/2026</p>
+          `;
+
           const wrap = document.createElement('div');
           wrap.className = 'qr-canvas-wrap';
           const canvas = window.MiniQR.renderToCanvas(fullUrl, 6);
@@ -302,7 +333,7 @@
           cta.className = 'card-scan-cta';
           cta.textContent = item.cta;
 
-          card.append(top, wrap, cta);
+          card.append(top, notice, wrap, cta);
           grid.appendChild(card);
         });
 
