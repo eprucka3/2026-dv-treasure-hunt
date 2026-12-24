@@ -718,7 +718,7 @@
       els.nextMonsterImg.alt = 'Cozy snowy pixel home';
       els.nextMonsterName.textContent = 'HOME SWEET HOME';
       els.nextMonsterClue.textContent =
-        'All mountain monsters cleared! Head home and scan the final QR code for your reward!';
+        'A trail of pawprints leads back home!';
       showScreen(els.screenNext);
       updateHud();
       return;
@@ -1302,31 +1302,65 @@
   function openDebugModal() {
     els.debugList.innerHTML = '';
 
-    const addRow = (label, code, onClick) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pixel-btn btn-blue debug-row-btn';
-      btn.innerHTML = `<span>${label}</span><span>${code}</span>`;
-      btn.addEventListener('click', () => {
-        els.modalDebug.hidden = true;
-        onClick();
-      });
-      els.debugList.appendChild(btn);
+    const navigateToHash = (targetHash) => {
+      els.modalDebug.hidden = true;
+      if (window.location.hash === targetHash) {
+        routeFromHash();
+      } else {
+        window.location.hash = targetHash;
+      }
     };
 
-    addRow('0. Christmas Tree (Start)', 'START', () => {
-      window.location.hash = `#stop=${CONFIG.startStop.slug}`;
-    });
+    const addRow = (title, subtitle, actions) => {
+      const row = document.createElement('div');
+      row.className = 'debug-row';
+
+      const info = document.createElement('div');
+      info.className = 'debug-row-info';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'debug-row-title';
+      titleEl.textContent = title;
+      info.appendChild(titleEl);
+      if (subtitle) {
+        const subEl = document.createElement('span');
+        subEl.className = 'debug-row-code';
+        subEl.textContent = subtitle;
+        info.appendChild(subEl);
+      }
+
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'debug-row-actions';
+      actions.forEach(({ label, btnClass, hash }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pixel-btn ${btnClass} debug-action-btn`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          SFX.click();
+          navigateToHash(hash);
+        });
+        actionsWrap.appendChild(btn);
+      });
+
+      row.append(info, actionsWrap);
+      els.debugList.appendChild(row);
+    };
+
+    addRow('0. Christmas Tree', 'Title Screen', [
+      { label: 'START', btnClass: 'btn-green', hash: `#stop=${CONFIG.startStop.slug}` },
+    ]);
 
     STOPS.forEach((stop) => {
-      addRow(`${stop.id}. ${stop.locationName}`, stop.backupCode, () => {
-        window.location.hash = `#stop=${stop.slug}`;
-      });
+      addRow(`${stop.id}. ${stop.locationName}`, `Code: ${stop.backupCode}`, [
+        { label: 'CLUE', btnClass: 'btn-gold', hash: `#clue=${stop.id}` },
+        { label: 'BATTLE', btnClass: 'btn-red', hash: `#stop=${stop.slug}` },
+      ]);
     });
 
-    addRow('11. Home (Finale)', CONFIG.finale.backupCode, () => {
-      window.location.hash = `#stop=${CONFIG.finale.slug}`;
-    });
+    addRow('11. Home (Finale)', `Code: ${CONFIG.finale.backupCode}`, [
+      { label: 'CLUE', btnClass: 'btn-gold', hash: `#clue=${STOPS.length + 1}` },
+      { label: 'FINALE', btnClass: 'btn-green', hash: `#stop=${CONFIG.finale.slug}` },
+    ]);
 
     els.modalDebug.hidden = false;
   }
@@ -1335,14 +1369,24 @@
   // Hash / QR Routing
   // ---------------------------------------------------------------------------
   function routeFromHash() {
+    els.modalDebug.hidden = true;
     const hash = window.location.hash || '';
     const params = new URLSearchParams(hash.replace(/^#/, ''));
     const stopSlug = params.get('stop');
+    const clueParam = params.get('clue');
 
     if (hash === '#test' || params.has('test')) {
       renderTitleScreen();
       openDebugModal();
       return;
+    }
+
+    if (clueParam !== null) {
+      const clueId = Number(clueParam);
+      if (Number.isInteger(clueId) && clueId >= 1) {
+        renderNextMonsterScreen(clueId);
+        return;
+      }
     }
 
     if (stopSlug) {

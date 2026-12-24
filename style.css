@@ -1338,13 +1338,48 @@ body {
 .debug-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
-.debug-row-btn {
-  width: 100%;
+.debug-row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 9px;
-  padding: 10px 10px;
-  min-height: 40px;
+  gap: 8px;
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  padding: 8px 9px;
+}
+
+.debug-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.debug-row-title {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.debug-row-code {
+  font-size: 16px;
+  line-height: 1;
+  color: #46536b;
+}
+
+.debug-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.debug-action-btn {
+  font-size: 8px;
+  padding: 8px 9px;
+  min-height: 34px;
+  white-space: nowrap;
 }

@@ -26,7 +26,7 @@ window.QUEST_CONFIG = {
     headline: 'DEER VALLEY CONQUERED!',
     treasureTitle: '🎁 FINAL REWARD!',
     treasureMessage:
-      'As Domino follows the pawprints back home, he sees a striped tail disappear. His present has been returned! Merry Christmas!',
+      'As Domino reaches the end of the pawprints, he sees a striped tail disappear. His present has been returned! Merry Christmas!',
   },
 };
 
@@ -260,7 +260,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
-    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points down the gondola toward delicious smells...',
+    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points towards delicious smells...',
     attacks: [
       {
         name: 'Slime Snowball Lob',
@@ -301,10 +301,10 @@ window.QUEST_STOPS = [
     isFoodStop: true,
     teaserName: '??? — DELICIOUS LODGE BOSS',
     teaserClue:
-      'A legendary monster stands guard behind the map at the entrance to the newest resturaunt at the other end of the gondola!',
+      'Domino heads down the gondola for some fried chicken. When he gets there, a monster jumps out from behind the map at the entrance!',
     introLine: 'THE TURKEY CHILI BOSS bubbles toward you smelling AMAZING! Defeat it by EATING IT!',
     victoryLine:
-      'FULL ENERGY RESTORED! Grab a chicken sandwhich to fuel you on your journey.',
+      'FULL ENERGY RESTORED! Grab a chicken sandwich to fuel you on your journey.',
     attacks: [
       {
         name: 'Turkey Chili Splash',
@@ -344,7 +344,7 @@ window.QUEST_STOPS = [
     theme: 'icy-lake',
     teaserName: '??? — AQUATIC SWORD FOE',
     teaserClue:
-      'Refueled and ready! A mystical figure rises from an icy blue pool holding up a gleaming broadsword!',
+      'A mystical figure rises from an icy blue pool holding up a gleaming broadsword!',
     introLine: 'THE LADY OF THE LAKE rises from shimmering blue ice! "Only a true Ski Knight may pass Excalibur!"',
     victoryLine: 'She salutes with her gleaming sword and points toward a strange rattling sound up the trail...',
     attacks: [
