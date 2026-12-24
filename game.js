@@ -102,6 +102,8 @@
     fighterPlayer: document.getElementById('fighter-player'),
     fighterBoss: document.getElementById('fighter-boss'),
     battleBossImg: document.getElementById('battle-boss-img'),
+    fighterAlly: document.getElementById('fighter-ally'),
+    battleAllyImg: document.getElementById('battle-ally-img'),
     fxCanvas: document.getElementById('fx-canvas'),
     damageLayer: document.getElementById('damage-layer'),
     battleDialog: document.getElementById('battle-dialog'),
@@ -237,6 +239,19 @@
           pxRect(zx + 8, zy + 4, 4, 4, col);
           pxRect(zx + 4, zy + 8, 4, 4, col);
           pxRect(zx, zy + 12, 16, 4, col);
+        }
+        break;
+      }
+
+      case 'cats_playing': {
+        // Adorable floating pixel hearts & stars over Orion and Astrid playing!
+        for (let i = 0; i < 6; i++) {
+          const ox = bx - 32 + i * 14 + Math.sin(t * 10 + i) * 6;
+          const oy = by - 16 - t * 66 - (i % 3) * 14;
+          const col = i % 2 === 0 ? '#ff6b81' : '#ffca28';
+          pxRect(ox, oy, 8, 8, col);
+          pxRect(ox - 4, oy - 4, 4, 4, col);
+          pxRect(ox + 8, oy - 4, 4, 4, col);
         }
         break;
       }
@@ -745,6 +760,7 @@
       charge: 0,
       bossActionCount: 0,
       normalAttackIdx: 0,
+      orionGroomed: false,
       busy: false,
       telegraphedAttack: null,
       over: false,
@@ -757,7 +773,10 @@
     els.battleBossImg.src = stop.mimicReveal && stop.teaserSprite ? stop.teaserSprite : stop.sprite;
     els.battleBossImg.alt = stop.bossName;
 
-    els.fighterBoss.classList.remove('anim-defeated', 'anim-telegraph');
+    els.fighterBoss.classList.remove('anim-defeated', 'anim-telegraph', 'anim-cats-play');
+    els.bossHpBar.style.background = '';
+    els.fighterAlly.hidden = true;
+    els.fighterAlly.classList.remove('anim-astrid-pounce');
     els.battleDialog.classList.remove('warning-state');
     els.battleControls.hidden = false;
     els.battleEndActions.hidden = true;
@@ -917,19 +936,33 @@
     triggerAnim(els.fighterPlayer, 'anim-lunge-right', 320);
     await runVfx(isPower ? 'powder_blast' : 'bark_wave', 420);
 
-    battle.bossHp = Math.max(0, battle.bossHp - dmg);
+    // Orion is subtly tough to finish off — slows down at low HP & never drops to 0!
+    let actualDmg = dmg;
+    if (stop.astridRescue && battle.bossHp <= 60) {
+      actualDmg = Math.max(4, Math.round(dmg * 0.45));
+    }
+    const minBossHp = stop.astridRescue ? 18 : 0;
+    const prevBossHp = battle.bossHp;
+    battle.bossHp = Math.max(minBossHp, battle.bossHp - actualDmg);
+    const shownDmg = prevBossHp - battle.bossHp;
+
     triggerAnim(els.fighterBoss, 'anim-hit-flash', 360);
     if (isPower) triggerAnim(els.battleArena, 'arena-shake', 320);
-    spawnPopup(`-${dmg}`, 'boss', isPower ? 'crit' : '');
+    spawnPopup(shownDmg > 0 ? `-${shownDmg}` : 'MEH!', 'boss', isPower ? 'crit' : '');
 
     if (stop.isFoodStop) {
       els.battleLog.textContent = isPower
-        ? `CHILI SLURP!! Domino gobbles up ${dmg} HP of legendary Deer Valley turkey chili!`
-        : `CHOMP! Domino happily eats ${dmg} HP of the Turkey Chili Boss!`;
+        ? `CHILI SLURP!! Domino gobbles up ${shownDmg} HP of legendary Deer Valley turkey chili!`
+        : `CHOMP! Domino happily eats ${shownDmg} HP of the Turkey Chili Boss!`;
+    } else if (stop.astridRescue && shownDmg < dmg) {
+      els.battleLog.textContent =
+        shownDmg === 0
+          ? 'Orion blinks slowly with total royal cat indifference! He seems unbeatable!'
+          : `Orion barely flinches! Only ${shownDmg} damage — this cat is way tougher than he looks!`;
     } else {
       els.battleLog.textContent = isPower
-        ? `POWDER BLAST!! Domino shreds a massive snowstorm wave for ${dmg} damage!`
-        : `WOOF!! Domino lets out a snow-shaking BARK for ${dmg} damage!`;
+        ? `POWDER BLAST!! Domino shreds a massive snowstorm wave for ${shownDmg} damage!`
+        : `WOOF!! Domino lets out a snow-shaking BARK for ${shownDmg} damage!`;
     }
 
     refreshBattleHud();
@@ -960,6 +993,34 @@
     battle.bossActionCount += 1;
     const normalAttacks = stop.attacks.filter((a) => !a.telegraph);
     const superAttack = stop.attacks.find((a) => a.telegraph);
+
+    // Orion's sneaky smug self-heal once he gets chipped down!
+    if (stop.astridRescue && !battle.orionGroomed && battle.bossHp <= 58) {
+      battle.orionGroomed = true;
+      const heal = 45;
+      battle.bossHp = Math.min(battle.bossMaxHp, battle.bossHp + heal);
+      SFX.heal();
+      spawnPopup(`+${heal} HP`, 'boss', 'heal');
+      els.battleLog.textContent =
+        'Orion yawns and casually grooms a paw... +45 HP! He looks completely unbothered!';
+      refreshBattleHud();
+      await wait(900);
+      battle.busy = false;
+      refreshBattleHud();
+      return;
+    }
+
+    // If a player keeps Doggy-Napping through Orion, unleash an overwhelming cat flurry to trigger Astrid's save!
+    if (stop.astridRescue && battle.bossActionCount >= 5) {
+      await performBossAttack({
+        name: 'Royal Cat Flurry',
+        damage: Math.max(36, battle.playerHp - 8),
+        vfx: 'orion_zoomies',
+        telegraph: true,
+        text: 'NYOOOOM!! Orion goes into UNSTOPPABLE ROYAL CAT OVERDRIVE!',
+      });
+      return;
+    }
 
     // Alternate: Normal #1 -> Telegraphed Super -> Normal #2 -> Telegraphed Super!
     if (superAttack && battle.bossActionCount % 2 === 0 && battle.bossHp > 12) {
@@ -994,7 +1055,20 @@
       triggerAnim(els.battleArena, 'arena-shake', 320);
     }
 
-    battle.playerHp = Math.max(0, battle.playerHp - atk.damage);
+    const rawRemaining = battle.playerHp - atk.damage;
+    if (battle.stop.astridRescue && rawRemaining <= 20) {
+      // Domino is right on the brink of being beaten -> Astrid leaps in!
+      const clamped = Math.max(6, rawRemaining);
+      const shownLoss = Math.max(1, battle.playerHp - clamped);
+      battle.playerHp = clamped;
+      spawnPopup(`-${shownLoss} EN`, 'player');
+      refreshBattleHud();
+      await wait(550);
+      await triggerAstridRescue();
+      return;
+    }
+
+    battle.playerHp = Math.max(0, rawRemaining);
     spawnPopup(`-${atk.damage} EN`, 'player');
 
     const bId = String(battle.stop.id);
@@ -1018,6 +1092,63 @@
 
     battle.busy = false;
     refreshBattleHud();
+  }
+
+  async function triggerAstridRescue() {
+    if (!battle) return;
+    battle.over = true;
+    battle.busy = true;
+    const stop = battle.stop;
+
+    els.fighterBoss.classList.remove('anim-telegraph');
+    els.battleDialog.classList.remove('warning-state');
+    els.battleControls.hidden = true;
+
+    els.battleLog.textContent = 'Uh oh... Domino is almost out of energy! Orion is too strong!!';
+    await wait(950);
+
+    // Astrid leaps into the arena!
+    els.battleAllyImg.src = stop.astridSprite;
+    els.fighterAlly.hidden = false;
+    els.fighterAlly.classList.remove('anim-astrid-pounce');
+    void els.fighterAlly.offsetWidth;
+    els.fighterAlly.classList.add('anim-astrid-pounce');
+    SFX.jump();
+    els.battleLog.textContent = 'WAIT A SECOND!! ASTRID leaps out of a snowdrift!!';
+    await wait(840);
+
+    // Both cats start playing together!
+    els.fighterAlly.hidden = true;
+    els.battleBossImg.src = stop.playTogetherSprite;
+    els.battleBossImg.alt = 'Astrid and Orion playing together';
+    els.bossNameHud.textContent = 'ORION & ASTRID';
+    els.bossHpText.textContent = 'PLAYING!';
+    els.bossHpBar.style.width = '100%';
+    els.bossHpBar.style.background = '#d4a642';
+    els.fighterBoss.classList.add('anim-cats-play');
+    SFX.coin();
+    spawnPopup('POUNCE!!', 'boss', 'crit');
+    els.battleLog.textContent =
+      'ASTRID pounces on ORION! They immediately start play-wrestling in the snow!';
+    await runVfx('cats_playing', 950);
+    await wait(550);
+
+    // Distracted -> Domino sneaks past and wins Stop #3!
+    if (!state.defeatedIds.includes(stop.id)) {
+      state.defeatedIds.push(stop.id);
+      state.defeatedIds.sort((a, b) => a - b);
+    }
+    state.currentNextId = stop.id + 1;
+    saveState();
+    updateHud();
+
+    battle.busy = false;
+    SFX.victory();
+    els.battleLog.textContent = stop.victoryLine;
+    els.battleEndActions.hidden = false;
+    els.btnRetryBattle.hidden = true;
+    els.btnDiscoverNext.hidden = false;
+    els.btnDiscoverNext.textContent = `★ DISCOVER MONSTER #${stop.id + 1}!`;
   }
 
   async function finishBattleVictory() {
@@ -1126,7 +1257,7 @@
       card.innerHTML = `
         <img class="pixel-sprite" src="${stop.sprite}" alt="${defeated ? stop.bossName : 'Locked monster'}" />
         <span class="trophy-title">${defeated ? stop.bossName : `STOP #${stop.id} ???`}</span>
-        <span class="trophy-loc">${defeated ? `${stop.shortLocation} (Replay)` : 'Not beaten yet'}</span>
+        <span class="trophy-loc">${defeated ? stop.shortLocation : 'Not beaten yet'}</span>
       `;
       if (defeated) {
         card.addEventListener('click', () => {

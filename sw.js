@@ -1,11 +1,11 @@
-const CACHE_NAME = 'dv-pixel-quest-v25';
+const CACHE_NAME = 'dv-pixel-quest-v26';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=25',
-  './stops.js?v=25',
-  './sfx.js?v=25',
-  './game.js?v=25',
+  './style.css?v=26',
+  './stops.js?v=26',
+  './sfx.js?v=26',
+  './game.js?v=26',
   './assets/bg_deer_valley.jpg',
   './assets/arena_mountain.png',
   './assets/domino.png?v=19',
@@ -14,6 +14,8 @@ const CORE_ASSETS = [
   './assets/boss_red_cloud.png?v=15',
   './assets/boss_dragons_tail.png?v=15',
   './assets/boss_orion.png?v=15',
+  './assets/astrid.png?v=26',
+  './assets/orion_astrid_play.png?v=26',
   './assets/boss_judge.png?v=15',
   './assets/boss_wizard.png?v=15',
   './assets/boss_lady_lake.png?v=15',
