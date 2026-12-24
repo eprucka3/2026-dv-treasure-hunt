@@ -24,10 +24,9 @@ window.QUEST_CONFIG = {
     backupCode: 'HOME11',
     locationName: 'Home',
     headline: 'DEER VALLEY CONQUERED!',
-    subheadline: '2026 CHRISTMAS SKI QUEST WRAPPED',
     treasureTitle: '🎁 FINAL REWARD!',
     treasureMessage:
-      'Congratulations! All 10 mountain monsters are defeated. Merry Christmas!',
+      'Congratulations! Domino made his way back home to celebrate with his family. Merry Christmas!',
   },
 };
 
