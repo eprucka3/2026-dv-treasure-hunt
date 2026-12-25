@@ -86,7 +86,7 @@ window.QUEST_STOPS = [
     theme: 'alpine-dragon',
     teaserName: '??? — SCALY WHIPPER',
     teaserClue:
-      'At the end of the trail, a cheeky dragon is standing on a pile of glittering Christmas presents and swinging its giant spiked backside across the run.',
+      'A cheeky dragon is standing on a pile of glittering Christmas presents. It swings its giant spiked backside across the run.',
     introLine: 'RUBY roars. "How dare you threaten my hoard?!"',
     victoryLine: 'Ruby steps back! Domino’s present isn’t among its hoard, but starry pawprints lead away in the snow.',
     attacks: [
