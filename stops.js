@@ -23,10 +23,10 @@ window.QUEST_CONFIG = {
     slug: 'home-sweet-home-xmas',
     backupCode: 'HOME11',
     locationName: 'Home',
-    headline: 'DEER VALLEY CONQUERED!',
+    headline: 'MERRY CHRISTMAS!',
     treasureTitle: '🎁 FINAL REWARD!',
     treasureMessage:
-      'As Domino reaches the end of the pawprints, he sees a striped tail disappear. His present has been returned! Merry Christmas!',
+      'As Domino reaches the end of the pawprints, he sees a striped tail disappear. His present has been returned!',
   },
 };
 
@@ -69,7 +69,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '⚡ Crimson Cumulus turns dark red! LIGHTNING STRIKE INCOMING — TAP JUMP!',
         text: 'ZAP!! A jagged crimson lightning bolt strikes the slope!',
-        dodgeText: 'WOOSH! You carved right past the crimson lightning bolt!',
+        dodgeText: 'WOOSH! Domino carved right past the crimson lightning bolt!',
       },
     ],
   },
@@ -87,8 +87,8 @@ window.QUEST_STOPS = [
     teaserName: '??? — SCALY WHIPPER',
     teaserClue:
       'Watch your skis! A cheeky dragon is parked sideways, swinging its giant spiked backside across the run...',
-    introLine: 'RUBY turns sideways with a grin! "Who needs fire breath when you have THIS tail?!"',
-    victoryLine: 'Ruby curls up dizzy in the powder! Wait... starry pawprints appear in the snow!',
+    introLine: 'RUBY roars. "How dare you threaten my hoard?!"',
+    victoryLine: 'Ruby steps back! The present isn’t among its glittering, snowy hoard, but starry pawprints appear in the snow.',
     attacks: [
       {
         name: 'Spiky Tail Slap',
@@ -102,7 +102,7 @@ window.QUEST_STOPS = [
         damage: 8,
         vfx: 'tiny_spark',
         telegraph: false,
-        text: 'Achoo! A tiny 2-pixel spark fizzles out. "Oops... wrong end!"',
+        text: 'Achoo! A tiny 2-pixel spark fizzles out.',
       },
       {
         name: 'MEGA DRAGON TAIL WHIP',
@@ -111,7 +111,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '🐉 The dragon winds up its GIANT TAIL! Sweep incoming — TAP JUMP!',
         text: 'KABOOM!! The giant dragon tail sweeps the entire ski run!',
-        dodgeText: 'BOING!! You jumped clean over the giant dragon tail!',
+        dodgeText: 'BOING!! Domino jumped clean over the giant dragon tail!',
       },
     ],
   },
@@ -131,10 +131,10 @@ window.QUEST_STOPS = [
     theme: 'starry-orion',
     teaserName: '??? — FAMILIAR FELINE',
     teaserClue:
-      'Hold everything... those tabby stripes, that royal stare, those twinkling stars?! A VERY familiar cat rules Empire Peak!',
-    introLine: 'ORION descends from the constellations! He stares directly into your soul. *MEOW.*',
+      'Looking up to the stars, Domino sees tabby stripes, sharp claws, and a temptingly fluffy belly!! A VERY familiar cat rules Empire Peak!',
+    introLine: 'ORION descends from the constellations! He wiggles his butt in preparation to pounce. *MEOW.*',
     victoryLine:
-      'Orion is completely distracted playing with Astrid in the snow! Domino sneaks right past them and spots a jury notice in the snow!',
+      'Orion is completely distracted playing with Astrid! Domino sneaks right past them and spots a jury notice hidden in the snow.',
     attacks: [
       {
         name: 'Surprise Ankle Bite',
@@ -176,7 +176,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'ORDER ON THE SLOPES! A stern magistrate in a fluffy white wig is banging a giant wooden gavel!',
     introLine: 'THE SUPREME SKI JUDGE bangs the bench! "Court is in session! You have been charged with breaking the DV speed limit!"',
-    victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod.',
+    victoryLine: 'CASE DISMISSED! The Judge hands over the next warrant with a reluctant nod. Domino sees that a WIZARD has been charged with obstruction of moguls.',
     attacks: [
       {
         name: 'Flying Subpoena Scrolls',
@@ -199,7 +199,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '⚖️ "ORDER IN THE COURT!!" Giant wooden gavel rising — TAP JUMP!',
         text: 'SLAM!! A colossal gavel crashes down on the ski run!',
-        dodgeText: 'OBJECTION SUSTAINED! You leaped clean past the giant gavel!',
+        dodgeText: 'OBJECTION SUSTAINED! Domino leaped clean past the giant gavel!',
       },
     ],
   },
@@ -216,7 +216,7 @@ window.QUEST_STOPS = [
     theme: 'aurora-wizard',
     teaserName: '??? — STARRY SPELLCASTER',
     teaserClue:
-      'A bearded sorcerer on Bald Mountain is brewing blizzards with a starry blue hat and a glowing crystal staff!',
+      'Investigating the warrant, Domino discovers that a bearded sorcerer on Bald Mountain is brewing blizzards with a starry blue hat and a glowing crystal staff!',
     introLine: 'FROSTBEARD strokes his snowy beard! "ALAKAZAM! None shall ski past my enchanted powder!"',
     victoryLine: 'POOF! Frostbeard vanishes in a puff of sparkles, revealing giant emerald footprints stomping down the trail...',
     attacks: [
@@ -232,7 +232,7 @@ window.QUEST_STOPS = [
         damage: 24,
         vfx: 'magic_wave',
         telegraph: false,
-        text: 'WIGGLE! Your skis briefly turn into slippery noodles!',
+        text: 'WIGGLE! Domino’s skis briefly turn into slippery noodles!',
       },
       {
         name: 'BLIZZARD ABRACADABRA',
@@ -241,7 +241,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '🪄 Frostbeard’s staff glows blinding cyan! MEGA SPELL incoming — TAP JUMP!',
         text: 'SHAZAM!! A dazzling starburst blizzard engulfs the arena!',
-        dodgeText: 'COUNTER-CARVE! You vaulted straight over the wizard’s blizzard blast!',
+        dodgeText: 'COUNTER-CARVE! Domino vaulted straight over the wizard’s blizzard blast!',
       },
     ],
   },
@@ -260,7 +260,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
-    victoryLine: 'The Green Monster roars, gives you a giant fuzzy high-five, and points towards delicious smells...',
+    victoryLine: 'The Green Monster roars, lies across the trail to take a recovery nap, and points toward delicious smells...',
     attacks: [
       {
         name: 'Slime Snowball Lob',
@@ -283,7 +283,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '🦖 The Green Monster leaps sky-high! MEGA STOMP incoming — TAP JUMP!',
         text: 'KABOOM!! The whole mountain shakes from the Monster Stomp!',
-        dodgeText: 'AIRTIME!! You caught huge air right as the shockwave passed underneath!',
+        dodgeText: 'AIRTIME!! Domino caught huge air right as the shockwave passed underneath!',
       },
     ],
   },
@@ -302,7 +302,7 @@ window.QUEST_STOPS = [
     teaserName: '??? — DELICIOUS LODGE BOSS',
     teaserClue:
       'Domino heads down the gondola for some fried chicken. When he gets there, a monster jumps out from behind the map at the entrance!',
-    introLine: 'THE TURKEY CHILI BOSS bubbles toward you smelling AMAZING! Defeat it by EATING IT!',
+    introLine: 'THE TURKEY CHILI BOSS bubbles toward Domino smelling AMAZING! Defeat it by EATING IT!',
     victoryLine:
       'FULL ENERGY RESTORED! Grab a chicken sandwich to fuel you on your journey.',
     attacks: [
@@ -369,7 +369,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '⚔️ Excalibur shines bright gold! SWORD BEAM SLASH incoming — TAP JUMP!',
         text: 'SHING!! A blinding golden-silver sword arc slices across the snow!',
-        dodgeText: 'EPIC LEAP!! You sailed right over Excalibur’s shimmering blade beam!',
+        dodgeText: 'EPIC LEAP!! Domino sailed right over Excalibur’s shimmering blade beam!',
       },
     ],
   },
@@ -411,7 +411,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '🐍 *CHK-CHK-CHK-CHK!* Snow Rattler coils tight! FANG LUNGE — TAP JUMP!',
         text: 'SNAP!! Snow Rattler springs across the slope like a coiled ski binding!',
-        dodgeText: 'SLICK CARVE! You hopped clean over the leaping Snow Rattler!',
+        dodgeText: 'SLICK CARVE! Domino hopped clean over the leaping Snow Rattler!',
       },
     ],
   },
@@ -430,7 +430,7 @@ window.QUEST_STOPS = [
     theme: 'royal-gold',
     teaserName: '??? — GOLDEN TREASURE CHEST',
     teaserClue:
-      'Success! A gleaming, golden treasure chest waits for you on Bald Mountain...',
+      'Success! A gleaming, golden treasure chest waits for Domino on Bald Mountain...',
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
@@ -448,7 +448,7 @@ window.QUEST_STOPS = [
         damage: 24,
         vfx: 'mimic_chomp',
         telegraph: false,
-        text: 'CHOMP!! The mimic snaps its gilded lid at your ski tips!',
+        text: 'CHOMP!! The mimic snaps its gilded lid at Domino’s ski tips!',
       },
       {
         name: 'GOLDEN COIN AVALANCHE',
@@ -457,7 +457,7 @@ window.QUEST_STOPS = [
         telegraph: true,
         warningText: '💰 The Mimic shakes wildly! GOLDEN COIN AVALANCHE incoming — TAP JUMP!',
         text: 'KA-CHING!! A torrential blizzard of heavy gold coins pelts the run!',
-        dodgeText: '1-UP!! You flipped right over the coin avalanche and pocketed a gold star!',
+        dodgeText: '1-UP!! Domino flipped right over the coin avalanche and pocketed a gold star!',
       },
     ],
   },

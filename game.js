@@ -815,7 +815,7 @@
         SFX.warning();
         battle.busy = false;
         refreshBattleHud();
-      }, 1150);
+      }, 2200);
       return;
     }
 

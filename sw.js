@@ -1,11 +1,11 @@
-const CACHE_NAME = 'dv-pixel-quest-v32';
+const CACHE_NAME = 'dv-pixel-quest-v33';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=32',
-  './stops.js?v=32',
-  './sfx.js?v=32',
-  './game.js?v=32',
+  './style.css?v=33',
+  './stops.js?v=33',
+  './sfx.js?v=33',
+  './game.js?v=33',
   './assets/bg_deer_valley.jpg',
   './assets/arena_mountain.png',
   './assets/domino.png?v=19',
