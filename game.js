@@ -906,7 +906,7 @@
       els.battleLog.textContent = 'Zzz... Domino curls up for a cozy doggy nap in the snow! Energy restored!';
       await runVfx('doggy_nap', 540);
       refreshBattleHud();
-      await wait(300);
+      await wait(900);
       await executeBossTurn();
       return;
     }
@@ -965,7 +965,7 @@
     }
 
     refreshBattleHud();
-    await wait(520);
+    await wait(1450);
 
     if (battle.bossHp <= 0) {
       await finishBattleVictory();
@@ -1062,7 +1062,7 @@
       battle.playerHp = clamped;
       spawnPopup(`-${shownLoss} EN`, 'player');
       refreshBattleHud();
-      await wait(550);
+      await wait(1100);
       await triggerAstridRescue();
       return;
     }
@@ -1104,7 +1104,7 @@
     els.battleControls.hidden = true;
 
     els.battleLog.textContent = 'Uh oh... Domino is almost out of energy! Orion is too strong!!';
-    await wait(950);
+    await wait(1800);
 
     // Astrid leaps into the arena!
     els.battleAllyImg.src = stop.astridSprite;
@@ -1114,7 +1114,7 @@
     els.fighterAlly.classList.add('anim-astrid-pounce');
     SFX.jump();
     els.battleLog.textContent = 'WAIT A SECOND!! ASTRID leaps out of a snowdrift!!';
-    await wait(840);
+    await wait(1800);
 
     // Both cats start playing together!
     els.fighterAlly.hidden = true;
@@ -1129,8 +1129,8 @@
     spawnPopup('POUNCE!!', 'boss', 'crit');
     els.battleLog.textContent =
       'ASTRID pounces on ORION! They immediately start play-wrestling in the snow!';
-    await runVfx('cats_playing', 950);
-    await wait(550);
+    await runVfx('cats_playing', 1200);
+    await wait(1200);
 
     // Distracted -> Domino sneaks past and wins Stop #3!
     if (!state.defeatedIds.includes(stop.id)) {

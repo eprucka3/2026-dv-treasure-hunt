@@ -813,7 +813,7 @@ body {
 }
 
 .anim-astrid-pounce {
-  animation: astridPounce 0.85s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+  animation: astridPounce 1.35s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
 }
 
 @keyframes astridPounce {
