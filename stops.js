@@ -86,9 +86,9 @@ window.QUEST_STOPS = [
     theme: 'alpine-dragon',
     teaserName: '??? — SCALY WHIPPER',
     teaserClue:
-      'Watch your skis! A cheeky dragon is parked sideways, swinging its giant spiked backside across the run...',
+      'At the end of the trail, a cheeky dragon is standing on a pile of glittering Christmas presents and swinging its giant spiked backside across the run.',
     introLine: 'RUBY roars. "How dare you threaten my hoard?!"',
-    victoryLine: 'Ruby steps back! The present isn’t among its glittering, snowy hoard, but starry pawprints appear in the snow.',
+    victoryLine: 'Ruby steps back! Domino’s present isn’t among its hoard, but starry pawprints lead away in the snow.',
     attacks: [
       {
         name: 'Spiky Tail Slap',
@@ -260,7 +260,7 @@ window.QUEST_STOPS = [
     teaserClue:
       'Glowing yellow eyes and huge fuzzy emerald claws are stomping along the longest green cruiser!',
     introLine: 'ROAAAR!! THE GREEN MONSTER stomps out of the evergreens, shaking snow off every tree!',
-    victoryLine: 'The Green Monster roars, lies across the trail to take a recovery nap, and points toward delicious smells...',
+    victoryLine: 'The Green Monster roars, slinks back toward the trees, and points toward delicious smells...',
     attacks: [
       {
         name: 'Slime Snowball Lob',
@@ -434,7 +434,7 @@ window.QUEST_STOPS = [
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
-      'CHING!! ALL 10 MOUNTAIN MONSTERS DEFEATED!! A trail of pawprints leads back home.',
+      'The mimic didn’t contain Domino’s present! A trail of pawprints leads back home.',
     attacks: [
       {
         name: 'Bling Blindness',
