@@ -434,7 +434,7 @@ window.QUEST_STOPS = [
     preRevealLine: 'Domino trots up to the sparkling treasure chest and gives it a sniff...',
     introLine: 'WAIT A SECOND — THE TREASURE CHEST HAS TEETH!! THE REWARD MIMIC springs open!',
     victoryLine:
-      'The mimic didn’t contain Domino’s present! A trail of pawprints leads back home.',
+      'The chest disappears, but didn’t contain Domino’s present!',
     attacks: [
       {
         name: 'Bling Blindness',
